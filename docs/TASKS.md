@@ -57,4 +57,8 @@ None.
 | T-0402 | 04 | Detection steps in JSON pipelines (`detection.OPERATIONS`) + `examples/detection.json` | Done |
 | T-0403 | 04 | `examples/detection_demo.py` known-count evaluation + `docs/algorithms/detection.md` | 20/20 scenes exact |
 | T-0404 | 04 | Tests + docs | 121 passed, ruff clean |
+| T-0501 | 05 | `synthetic.py`: supersampled disc/polygon masks, rectangle and ellipse points (analytic ground truth) | Done |
+| T-0502 | 05 | `measurement.py`: area, perimeter, length/width, aspect, circularity, convex hull, solidity, angle, centre, vertices; `classify_shape`; `distance`, `distance_matrix`; `annotate_measurements` | Done |
+| T-0503 | 05 | `examples/measurement_demo.py` error tables + `docs/algorithms/measurement.md` | All 6 shapes classified correctly |
+| T-0504 | 05 | Tests + docs | 146 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

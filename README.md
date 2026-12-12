@@ -7,8 +7,8 @@ The engine is product-agnostic: which stages run for a product is meant to be se
 inspection profile (configuration), so the same engine can serve different product types.
 PCB inspection (Phase 10) is planned as the first real-dataset application, not the only target.
 
-> **Status: early development (Phases 00–04 completed).**
-> Image acquisition, preprocessing, segmentation and object detection/counting are implemented. No inspection or defect detection
+> **Status: early development (Phases 00–05 completed).**
+> Image acquisition, preprocessing, segmentation, object detection/counting and pixel-based geometric measurement are implemented. No inspection or defect detection
 > exists yet; everything under "Planned" below is a goal, not a capability.
 
 ## Implemented
@@ -24,8 +24,11 @@ PCB inspection (Phase 10) is planned as the first real-dataset application, not 
 - **Detection** (`visionqc.detection`): Sobel/Canny edges, object detection from masks
   (contours, holes, bounding and rotated boxes, centroids), counting, small-object removal and
   annotation; see [docs/algorithms/detection.md](docs/algorithms/detection.md).
+- **Measurement** (`visionqc.measurement`): area, perimeter, length/width, circularity,
+  solidity, orientation, centre, shape classification and distances, in pixels; verified against
+  analytic shapes in [docs/algorithms/measurement.md](docs/algorithms/measurement.md).
 - Demos on synthetic data: `examples/acquisition_demo.py`, `examples/preprocessing_demo.py`,
-  `examples/segmentation_demo.py`, `examples/detection_demo.py`.
+  `examples/segmentation_demo.py`, `examples/detection_demo.py`, `examples/measurement_demo.py`.
 - Tooling: pytest, Ruff, pre-commit, Gitleaks secret scanning, pip-audit, Dependabot.
   The CI workflow exists but is currently disabled (see known issues).
 
@@ -64,6 +67,7 @@ pre-commit install
 python examples/preprocessing_demo.py --out results   # writes comparison PNGs to results/
 python examples/segmentation_demo.py --out results    # lighting comparison table + PNGs
 python examples/detection_demo.py --out results       # known-count scenes + annotated PNGs
+python examples/measurement_demo.py --out results     # measured vs analytic error table + PNG
 ```
 
 A pipeline is a JSON list of steps, e.g. `examples/preprocessing.json` or, from image to mask,
@@ -94,7 +98,8 @@ None yet. Only measured results will be published, in [docs/BENCHMARKS.md](docs/
 
 ## Known limitations
 
-Only acquisition, preprocessing, segmentation and detection exist; no inspection results yet.
+Only acquisition, preprocessing, segmentation, detection and pixel measurement exist; no
+inspection results yet. Measurements are in pixels (no calibration yet).
 Segmentation and detection were evaluated on synthetic scenes only; touching objects are
 counted as one. Camera input is untested,
 and CI is disabled. See [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).

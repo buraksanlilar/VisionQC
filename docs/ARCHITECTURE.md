@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 04)
+## Current architecture (Phase 05)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -23,9 +23,14 @@
   ADR-008) from `RETR_CCOMP` contours; `count_components`, `remove_small` (connected
   components); `annotate` draws results on a copy. `detection.OPERATIONS` adds `sobel`, `canny`,
   `remove_small` to the pipeline table.
+- `src/visionqc/measurement.py` — `measure(mask, objects)` → list of `Measurement` (frozen
+  dataclass: area, perimeter, length, width, aspect ratio, circularity, convex area, solidity,
+  angle, centre, hull, vertices); `classify_shape` (rule-based), `distance`, `distance_matrix`,
+  `annotate_measurements`. Pixel units, conventions in ADR-009.
+- `src/visionqc/synthetic.py` — supersampled shape masks with analytic geometry (tests, demos).
 - `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
   `examples/segmentation_demo.py` (+ `segmentation.json`), `examples/detection_demo.py`
-  (+ `detection.json`) — runnable demos on synthetic data.
+  (+ `detection.json`), `examples/measurement_demo.py` — runnable demos on synthetic data.
 
 ```
 VisionQC/

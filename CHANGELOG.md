@@ -8,6 +8,10 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.measurement`: area, perimeter, length/width, aspect ratio, circularity, convex hull,
+  solidity, orientation, centre, rule-based shape classification, centre distances and annotated
+  measurement images; `visionqc.synthetic` supersampled shapes with analytic ground truth;
+  error-table demo and tests (Phase 05).
 - `visionqc.detection`: Sobel and Canny edges, contour-based object detection with boxes,
   rotated boxes, centroids and hole counts, connected-component counting, small-object removal,
   annotation; known-count demo and tests (Phase 04).

@@ -105,3 +105,22 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   functions. Detection ops extend the pipeline table like ADR-007 (`detection.OPERATIONS`).
 - **Consequences:** named, typed, immutable results; adding a field later is backward compatible
   for keyword access.
+
+## ADR-009 — Measurement conventions and synthetic ground truth
+
+- **Date:** 2026-12-12 · **Status:** Accepted
+- **Context:** Phase 05 must verify measurements against analytic values, and later phases
+  (calibration, golden sample, decisions) need stable units and angle conventions.
+- **Decision:**
+  - Pixel-index coordinates (OpenCV); angles in `[0, 180)` CCW on screen from +x, from pixel
+    moments rather than `minAreaRect` (whose angle convention changed across OpenCV versions).
+  - Area = pixel count of the object's component; perimeter = `arcLength` after
+    `approxPolyDP(1 px)`; length/width = raw `minAreaRect` sides (no empirical +1 correction:
+    it would trade the −1 px axis-aligned bias for a +1 px bias on rotated shapes).
+  - Ground truth from `visionqc.synthetic`: continuous shapes rasterized by 8x supersampling and
+    50 % coverage, kept in the package so tests and demos share it.
+- **Alternatives:** raw `arcLength` (orientation-dependent, up to ~7 % high); chain-code
+  weighted perimeter estimators (more code for similar accuracy here); cv2 drawing without
+  supersampling (integer geometry only, truth ambiguous by ±0.5 px).
+- **Consequences:** documented error levels (see `docs/algorithms/measurement.md`); all values
+  in pixels until Phase 06 adds a scale.

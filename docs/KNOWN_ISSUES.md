@@ -12,4 +12,5 @@
 | KI-008 | Low | Limitation | `hsv_range` produces speckle on dark, noisy backgrounds (unstable hue/saturation at low V); IoU 0.934 in the even-light experiment. Raise the V lower bound or open the mask. | T-0303 |
 | KI-009 | Low | Limitation | Global thresholds (`threshold`, `otsu`) fail under strong illumination gradients (Otsu IoU 0.623); `adaptive` loses interiors of objects near the block size. See `docs/algorithms/segmentation.md`. Segmentation evaluated on synthetic scenes only. | T-0303 |
 | KI-010 | Medium | Limitation | Touching or overlapping objects merge into one region and are counted once (demo: 3 discs → 2). No watershed / splitting yet. | T-0403 |
-| KI-011 | Low | Limitation | `DetectedObject.area` is contour polygon area through boundary pixel centres (20x30 filled rectangle → 551), not pixel count; holes included. Accurate measurement deferred to Phase 05. | T-0401 |
+| KI-011 | Low | Resolved (Phase 05) | `DetectedObject.area` is contour polygon area (20x30 filled rectangle → 551), kept for filtering. Use `measurement.Measurement.area` (pixel count, holes excluded) for measurement. | T-0401, T-0502 |
+| KI-012 | Low | Limitation | Measurement bias on small objects: disc r=5 area +4.4 %, perimeter −5.0 %, circularity 1.156 (>1). `length`/`width` are ~1 px short on axis-aligned edges. Binary masks only, no sub-pixel edges. | T-0502 |

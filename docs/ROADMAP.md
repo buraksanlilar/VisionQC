@@ -12,7 +12,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 02 | Image Preprocessing | COMPLETED |
 | 03 | Thresholding and Segmentation | COMPLETED |
 | 04 | Object Detection and Contour Analysis | COMPLETED |
-| 05 | Geometric Analysis and Measurement | NOT_STARTED |
+| 05 | Geometric Analysis and Measurement | COMPLETED |
 | 06 | Camera Geometry and Calibration | NOT_STARTED |
 | 07 | Template Matching | NOT_STARTED |
 | 08 | Feature Matching and Image Registration | NOT_STARTED |
@@ -109,13 +109,17 @@ erosion/dilation/opening/closing; lighting comparison experiment.
 - [x] Maintainer approval (2026-12-12)
 **Deliverable:** object detection and annotation application (`examples/detection_demo.py`).
 
-## Phase 05 — Geometric Analysis and Measurement · `NOT_STARTED`
+## Phase 05 — Geometric Analysis and Measurement · `COMPLETED`
 
 **Objectives:** pixel-based geometric measurement engine.
 **Tasks:** area, perimeter, width/height, aspect ratio, circularity, solidity, convex hull,
 shape classification, angle, center, inter-object distance.
-**Acceptance criteria:** measurements verified against synthetic shapes with analytically known values.
-**Deliverable:** annotated measurement image.
+**Acceptance criteria**
+
+- [x] Measurements verified against synthetic shapes with analytically known values
+  (`tests/test_measurement.py`; error tables in [algorithms/measurement.md](algorithms/measurement.md))
+- [x] Maintainer approval (2026-12-12)
+**Deliverable:** annotated measurement image (`examples/measurement_demo.py`).
 
 ## Phase 06 — Camera Geometry and Calibration · `NOT_STARTED`
 
