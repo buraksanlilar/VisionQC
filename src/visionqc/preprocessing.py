@@ -182,20 +182,28 @@ OPERATIONS: dict[str, Callable[..., np.ndarray]] = {
 }
 
 
-def apply_pipeline(image: np.ndarray, steps: Sequence[dict[str, Any]]) -> np.ndarray:
-    """Run ``steps`` in order. Each step is ``{"op": name, **params}``; see ``OPERATIONS``.
+def apply_pipeline(
+    image: np.ndarray,
+    steps: Sequence[dict[str, Any]],
+    operations: dict[str, Callable[..., np.ndarray]] | None = None,
+) -> np.ndarray:
+    """Run ``steps`` in order. Each step is ``{"op": name, **params}``.
+
+    ``operations`` maps op names to functions; default ``OPERATIONS``. Pass
+    ``visionqc.segmentation.OPERATIONS`` to also allow thresholding and morphology steps.
 
     Raises:
         ValueError: unknown operation, malformed step, or invalid parameter.
     """
     _check_image(image)
+    operations = OPERATIONS if operations is None else operations
     for i, step in enumerate(steps):
         if not isinstance(step, dict) or not isinstance(step.get("op"), str):
             raise ValueError(f"Step {i}: expected an object with a string 'op', got {step!r}")
         params = {k: v for k, v in step.items() if k != "op"}
-        func = OPERATIONS.get(step["op"])
+        func = operations.get(step["op"])
         if func is None:
-            raise ValueError(f"Step {i}: unknown op {step['op']!r}; use {sorted(OPERATIONS)}")
+            raise ValueError(f"Step {i}: unknown op {step['op']!r}; use {sorted(operations)}")
         try:
             image = func(image, **params)
         except TypeError as exc:  # unknown keyword or wrong type compared with a number

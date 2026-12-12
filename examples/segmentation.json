@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"op": "gray"},
+    {"op": "gaussian", "ksize": 5, "sigma": 0},
+    {"op": "otsu"},
+    {"op": "open", "ksize": 5, "shape": "ellipse"}
+  ]
+}
