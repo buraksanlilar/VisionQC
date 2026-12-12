@@ -27,7 +27,8 @@ Exercises and knowledge checks are given only on the maintainer's request (T-009
 
 ## Blockers
 
-None.
+- CI cannot run until the GitHub account billing issue is resolved (KI-004). The `security`
+  workflow is disabled on GitHub until the maintainer asks to re-enable it; local pre-commit checks still run.
 
 ## Latest verified test results
 
@@ -39,7 +40,7 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, files staged (not committ
 | `ruff check .` / `ruff format --check .` | ruff 0.17.7 | All checks passed; 17 files formatted |
 | `pre-commit run --all-files` | pre-commit 4.7.0, gitleaks 8.30.0 | All 10 hooks passed |
 | `pip-audit --skip-editable` | pip-audit 2.10.1 | No known vulnerabilities found |
-| GitHub Actions `security` workflow | — | **Not run yet** (nothing pushed) |
+| GitHub Actions `security` workflow | — | **Not executed**: jobs not started, account billing lock (KI-004) |
 
 ## Next recommended action
 

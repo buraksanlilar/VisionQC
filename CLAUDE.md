@@ -66,7 +66,8 @@ Full policy: [SECURITY.md](SECURITY.md).
 
 ## Testing
 
-`pytest` and `ruff check .` must pass before a step is reported done. Report only executed
+`pytest` and `ruff check .` must pass before a step is reported done. GitHub Actions is
+currently disabled (KI-004); do not re-enable it until the maintainer asks. Report only executed
 results. Strategy: [docs/TESTING.md](docs/TESTING.md).
 
 ## Session startup

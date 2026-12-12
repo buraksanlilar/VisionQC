@@ -8,7 +8,7 @@ _Last updated: 2026-12-12_
 - **Recently modified:** all files created in the initial Phase 00 commit
 - **Key decisions:** ADR-001 Python 3.12 · ADR-002 `src` layout + venv/pip ·
   ADR-003 Gitleaks binary (not gitleaks-action, which is proprietary) · ADR-004 deps per phase
-- **Unresolved:** CI result on GitHub (KI-004). Exercises/knowledge checks only on request.
+- **Unresolved:** CI blocked by GitHub account billing lock (KI-004); workflow disabled on GitHub — re-enable only when the maintainer says so. Exercises/knowledge checks only on request.
 - **Latest tests:** pytest 1 passed; ruff clean; pre-commit 10/10 passed; pip-audit clean
 - **Learning:** Phase 00 concepts introduced; none verified yet
 - **Exact next action:** check the CI run; maintainer enables GitHub security settings (T-012);
