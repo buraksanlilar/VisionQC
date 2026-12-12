@@ -1,18 +1,26 @@
 # VisionQC
 
 An open-source industrial machine vision system for automated visual inspection, defect
-detection, geometric analysis, and quality control — built step by step as a learning and
-portfolio project.
+detection, geometric analysis, and quality control — built step by step as a portfolio project.
 
-> **Status: early development (Phase 00 — project initialization).**
-> No inspection features are implemented yet. Everything under "Planned" below is a goal,
-> not a capability.
+The engine is product-agnostic: which stages run for a product is meant to be selected by an
+inspection profile (configuration), so the same engine can serve different product types.
+PCB inspection (Phase 10) is planned as the first real-dataset application, not the only target.
+
+> **Status: early development (Phases 00–02 completed).**
+> Image acquisition and preprocessing are implemented. No inspection or defect detection
+> exists yet; everything under "Planned" below is a goal, not a capability.
 
 ## Implemented
 
-- Project skeleton (`src/` layout, `pyproject.toml`)
-- Development tooling: pytest, Ruff, pre-commit, Gitleaks secret scanning, pip-audit
-- CI security workflow and Dependabot configuration
+- **Acquisition** (`visionqc.acquisition`): validated image loading, folder iteration, video file
+  and camera frame reading through one interface (camera path not tested on hardware).
+- **Preprocessing** (`visionqc.preprocessing`): grayscale, resize, Gaussian/median/bilateral
+  filters, histogram equalization, CLAHE, brightness/contrast, NL-means denoising; pipelines
+  configured from JSON; side-by-side comparison images.
+- Demos on synthetic data: `examples/acquisition_demo.py`, `examples/preprocessing_demo.py`.
+- Tooling: pytest, Ruff, pre-commit, Gitleaks secret scanning, pip-audit, Dependabot.
+  The CI workflow exists but is currently disabled (see known issues).
 
 ## Planned
 
@@ -43,6 +51,18 @@ pip install -e ".[dev]"
 pre-commit install
 ```
 
+## Quick start
+
+```powershell
+python examples/preprocessing_demo.py --out results   # writes comparison PNGs to results/
+```
+
+A preprocessing pipeline is a JSON list of steps, e.g. `examples/preprocessing.json`:
+
+```json
+{"steps": [{"op": "gray"}, {"op": "median", "ksize": 3}, {"op": "clahe", "clip_limit": 2.0}]}
+```
+
 ## Development commands
 
 ```powershell
@@ -64,7 +84,8 @@ None yet. Only measured results will be published, in [docs/BENCHMARKS.md](docs/
 
 ## Known limitations
 
-Nothing is implemented beyond tooling. See [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+Only acquisition and preprocessing exist; no inspection results yet. Camera input is untested,
+and CI is disabled. See [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
 ## Contributing and security
 
