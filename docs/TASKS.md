@@ -49,4 +49,8 @@ None.
 | T-0202 | 02 | JSON pipeline: `load_pipeline()`, `apply_pipeline()` with per-step errors | Done |
 | T-0203 | 02 | `side_by_side()` comparison image + `examples/preprocessing_demo.py` | Done |
 | T-0204 | 02 | Tests on synthetic noisy images + docs | 64 passed, ruff clean, pre-commit 10/10 |
+| T-0301 | 03 | `segmentation.py`: fixed/Otsu/adaptive thresholds, HSV range (hue wrap), `apply_mask`, erode/dilate/open/close, `mask_iou` | Done |
+| T-0302 | 03 | Segmentation steps in JSON pipelines (`apply_pipeline(..., operations)`, ADR-007) + `examples/segmentation.json` | Done |
+| T-0303 | 03 | Lighting comparison experiment `examples/segmentation_demo.py` + `docs/algorithms/segmentation.md` | Done |
+| T-0304 | 03 | Tests with known masks + docs | 93 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

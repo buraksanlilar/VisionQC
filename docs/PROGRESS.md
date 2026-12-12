@@ -1,7 +1,7 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** none active — Phase 02 completed; Phase 03 not started (awaiting maintainer go-ahead)
+- **Current phase:** none active — Phase 03 completed; Phase 04 not started (awaiting maintainer go-ahead)
 - **Current step:** —
 - **Last updated:** 2026-12-12
 
@@ -10,6 +10,7 @@
 - Phase 00 — Project Initialization (approved 2026-12-12; CI verification deferred, KI-004)
 - Phase 01 — Image Acquisition (approved 2026-12-12; camera path untested, KI-006)
 - Phase 02 — Image Preprocessing (approved 2026-12-12)
+- Phase 03 — Thresholding and Segmentation (approved 2026-12-12; synthetic evaluation only, KI-008/KI-009)
 
 ## Completed tasks (Phase 00)
 
@@ -37,13 +38,15 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 | Check | Result |
 |-------|--------|
-| `pytest` | 64 passed (16 acquisition/package + 48 preprocessing) |
-| `ruff check .` / `ruff format --check .` | All checks passed; 25 files formatted |
+| `pytest` | 93 passed (16 acquisition/package + 48 preprocessing + 29 segmentation) |
+| `ruff check .` / `ruff format --check .` | All checks passed; 26 files formatted |
 | `pre-commit run --all-files` | All 10 hooks passed (incl. Gitleaks) |
 | `pip-audit --skip-editable` | No known vulnerabilities found |
-| `python examples/preprocessing_demo.py` | Runs; PSNR vs clean on the synthetic image: input 21.08, Gaussian k5 31.90, median k3 33.74, bilateral 33.30, NL-means 22.16 dB; 2 comparison PNGs written |
+| `python examples/segmentation_demo.py` | Runs; IoU table in [algorithms/segmentation.md](algorithms/segmentation.md) (e.g. Otsu even 1.000 / gradient 0.623; HSV red 0.934–1.000) |
+| `python examples/preprocessing_demo.py` | Runs (unchanged from Phase 02) |
 | GitHub Actions | Not executed (KI-004) |
 
 ## Next recommended action
 
-Wait for the maintainer to request Phase 03 (Thresholding and Segmentation). Do not start it unprompted.
+Wait for the maintainer to request Phase 04 (Object Detection and Contour Analysis). Do not start
+it unprompted.

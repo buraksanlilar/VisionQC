@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 02)
+## Current architecture (Phase 03)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -13,8 +13,13 @@
   `OPERATIONS` maps config names to functions; `apply_pipeline(image, steps)` runs a list of
   `{"op": name, **params}` steps; `load_pipeline(path)` reads them from JSON (ADR-006).
   `side_by_side` builds labelled comparison images with OpenCV.
-- `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`) —
-  runnable demos on synthetic data.
+- `src/visionqc/segmentation.py` — masks are uint8 0/255 `(H, W)`. Thresholds (gray or BGR in):
+  `threshold`, `otsu` / `otsu_with_value`, `adaptive`; `hsv_range` (BGR, hue wraps through 0);
+  `apply_mask`; morphology `erode`, `dilate`, `opening`, `closing`; `mask_iou` for evaluation.
+  `segmentation.OPERATIONS` extends the preprocessing op table so one JSON pipeline goes from
+  image to mask (ADR-007).
+- `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
+  `examples/segmentation_demo.py` (+ `segmentation.json`) — runnable demos on synthetic data.
 
 ```
 VisionQC/

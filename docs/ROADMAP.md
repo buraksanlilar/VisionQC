@@ -10,7 +10,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 00 | Project Initialization | COMPLETED |
 | 01 | Image Acquisition | COMPLETED |
 | 02 | Image Preprocessing | COMPLETED |
-| 03 | Thresholding and Segmentation | NOT_STARTED |
+| 03 | Thresholding and Segmentation | COMPLETED |
 | 04 | Object Detection and Contour Analysis | NOT_STARTED |
 | 05 | Geometric Analysis and Measurement | NOT_STARTED |
 | 06 | Camera Geometry and Calibration | NOT_STARTED |
@@ -86,12 +86,16 @@ brightness/contrast, noise reduction; side-by-side comparison figures.
 - [x] Maintainer approval (2026-12-12)
 **Deliverable:** `preprocessing` module.
 
-## Phase 03 — Thresholding and Segmentation · `NOT_STARTED`
+## Phase 03 — Thresholding and Segmentation · `COMPLETED`
 
 **Objectives:** separate products from background under varying lighting.
 **Tasks:** binary/inverse/adaptive/Otsu thresholds, HSV color segmentation, masking,
 erosion/dilation/opening/closing; lighting comparison experiment.
-**Acceptance criteria:** documented comparison across lighting conditions; tests with known masks.
+**Acceptance criteria**
+
+- [x] Documented comparison across lighting conditions ([algorithms/segmentation.md](algorithms/segmentation.md))
+- [x] Tests with known masks (`tests/test_segmentation.py`)
+- [x] Maintainer approval (2026-12-12)
 **Deliverable:** `segmentation` module.
 
 ## Phase 04 — Object Detection and Contour Analysis · `NOT_STARTED`

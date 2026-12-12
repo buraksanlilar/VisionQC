@@ -8,6 +8,9 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.segmentation`: fixed, Otsu and adaptive thresholds, HSV color range with hue
+  wrap-around, masking, erosion/dilation/opening/closing, mask IoU; segmentation steps in JSON
+  pipelines; lighting comparison demo and tests with known masks (Phase 03).
 - `visionqc.preprocessing`: grayscale, resize, Gaussian/median/bilateral filters, histogram
   equalization, CLAHE, brightness/contrast, NL-means denoising; JSON-configured pipelines and
   side-by-side comparison images; tests on synthetic noisy images and a demo (Phase 02).

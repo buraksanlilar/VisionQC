@@ -79,3 +79,17 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
 - **Disadvantages:** JSON has no comments; parameter documentation lives in the docstrings.
 - **Related:** comparison images are built with OpenCV (`side_by_side`), so Matplotlib stays
   deferred (ADR-004).
+
+## ADR-007 — Segmentation steps share the JSON pipeline
+
+- **Date:** 2026-12-12 · **Status:** Accepted
+- **Context:** Phase 03 thresholds and morphology must be configurable like preprocessing, and a
+  typical chain runs preprocessing then segmentation (gray → blur → Otsu → opening).
+- **Alternatives:** a separate segmentation config format (two files per setup, two runners);
+  registering segmentation ops into `preprocessing.OPERATIONS` on import (hidden side effect).
+- **Decision:** `apply_pipeline(image, steps, operations=None)` takes an optional op table;
+  `segmentation.OPERATIONS` = preprocessing ops + `threshold`, `otsu`, `adaptive`, `hsv_range`,
+  `erode`, `dilate`, `open`, `close`. Masks are uint8 0/255 gray images, so they flow through
+  the same validation.
+- **Consequences:** one config file per setup; the default op table stays preprocessing-only.
+  Later phases extend the table the same way.
