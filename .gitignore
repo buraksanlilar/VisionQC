@@ -1,0 +1,62 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials
+credentials.json
+secrets.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local AI assistant settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local development settings
+.vscode/
+.idea/
+
+# Local application data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+outputs/
+reports/local/
+
+# Datasets and model weights (only their README files are tracked)
+datasets/*
+!datasets/README.md
+models/*
+!models/README.md
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing and build artifacts
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/

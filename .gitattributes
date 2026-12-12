@@ -1,0 +1,6 @@
+# Normalize line endings in the repository; check out with native endings.
+* text=auto
+*.png binary
+*.jpg binary
+*.bmp binary
+*.mp4 binary
