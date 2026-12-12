@@ -20,7 +20,7 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
 ## ADR-002 — `src/` layout with `pyproject.toml` and plain `venv` + `pip`
 
 - **Date:** 2026-12-12 · **Status:** Accepted
-- **Context:** Need a standard, teachable project structure.
+- **Context:** Need a standard, maintainable project structure.
 - **Alternatives:** flat layout; Poetry; uv; conda.
 - **Decision:** `src/visionqc` package, `pyproject.toml` (setuptools backend), `python -m venv`,
   editable install `pip install -e ".[dev]"`.
@@ -60,7 +60,8 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
 - **Date:** 2026-12-12 · **Status:** Accepted (maintainer decision)
 - **Decision:** Drop the educational objective. No theory lessons, exercises, knowledge checks or
   new learning notes. Each phase is implemented end to end, then stops at the approval gate.
-- **Consequences:** `docs/LEARNING.md` and `docs/learning-notes/` are frozen (kept as history).
+- **Consequences:** `docs/LEARNING.md` and `docs/learning-notes/` removed (available in Git history);
+  "Learning" lines removed from the roadmap.
   One phase at a time and the approval gate are unchanged.
 
 ## ADR-006 — Preprocessing pipelines as JSON step lists

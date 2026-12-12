@@ -22,7 +22,7 @@ None.
 - T-012 — maintainer enables GitHub Secret Scanning, Push Protection, Dependabot alerts, private vulnerability reporting (optional, any time).
 - T-013 — re-enable `security` workflow and verify CI green once the billing lock is resolved (KI-004). Only on maintainer request.
 
-- T-009 / T-010 — Phase 00 exercise (Gitleaks demo) and knowledge check: deferred, only on maintainer request.
+- T-009 / T-010 — Phase 00 exercise and knowledge check: cancelled (ADR-005).
 
 
 ## Completed
@@ -37,7 +37,7 @@ None.
 | T-005 | 00 | Root docs: CLAUDE, README, SECURITY, CONTRIBUTING, CHANGELOG | Created |
 | T-006 | 00 | pre-commit with Gitleaks, SHA-pinned | Hooks installed and run |
 | T-007 | 00 | CI security workflow + Dependabot | Files created; not yet run on GitHub |
-| T-008 | 00 | `docs/` documentation set + learning note | Created |
+| T-008 | 00 | `docs/` documentation set | Created |
 | T-0101 | 01 | Install `opencv-python`, `numpy` | OpenCV 5.1.0, NumPy 2.5.5; added to `pyproject.toml` |
 | T-0102 | 01 | `load_image()` with validation | Missing/dir/empty/too-large/non-image/truncated PNG/non-ASCII path tested |
 | T-0103 | 01 | `iter_images()` | Sorted, extension filter, bad files logged and skipped |

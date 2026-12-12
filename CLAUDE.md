@@ -1,7 +1,7 @@
 # CLAUDE.md — VisionQC
 
 Instructions for Claude Code. Keep this file short; details live in the linked docs.
-Fundamental objectives and educational rules change only with the maintainer's explicit approval.
+Fundamental objectives and working rules change only with the maintainer's explicit approval.
 
 ## Objectives
 

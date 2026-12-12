@@ -26,8 +26,6 @@ None.
 - T-012 — enable GitHub security settings (maintainer, optional)
 - T-013 — re-enable CI after billing fix (on request)
 
-Exercises and knowledge checks are given only on the maintainer's request (T-009/T-010 deferred).
-
 ## Blockers
 
 - CI cannot run until the GitHub account billing issue is resolved (KI-004). The `security`

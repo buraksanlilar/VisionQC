@@ -17,11 +17,12 @@ All notable changes are documented here. Format based on
 - Project skeleton: `pyproject.toml`, `src/visionqc` package, smoke test.
 - Development tooling: pytest, Ruff, pre-commit, pip-audit.
 - Project documentation: CLAUDE.md, SECURITY.md, CONTRIBUTING.md, roadmap, progress,
-  architecture, decisions, tasks, testing, benchmarks, datasets, learning and handoff docs.
+  architecture, decisions, tasks, testing, benchmarks, datasets and handoff docs.
 
 ### Changed
 
-- Teaching workflow removed; phases are implemented end to end (ADR-005).
+- Teaching workflow removed; phases are implemented end to end (ADR-005). Learning docs deleted,
+  roadmap "Learning" lines removed.
 - GitHub Actions `security` workflow disabled until the account billing lock is resolved.
 
 ### Security
