@@ -1,8 +1,8 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** none active — Phase 01 completed; Phase 02 not started (awaiting maintainer go-ahead)
-- **Current step:** —
+- **Current phase:** Phase 02 — Image Preprocessing · `AWAITING_APPROVAL`
+- **Current step:** approval gate (implementation, tests and docs done)
 - **Last updated:** 2026-12-12
 
 ## Completed phases
@@ -18,7 +18,7 @@ pre-commit with Gitleaks, CI security workflow, Dependabot. Details in [TASKS.md
 
 ## Active tasks
 
-None.
+T-0201 … T-0204 (Phase 02) done, awaiting maintainer review. See [TASKS.md](TASKS.md).
 
 ## Pending tasks
 
@@ -34,17 +34,18 @@ Exercises and knowledge checks are given only on the maintainer's request (T-009
 
 ## Latest verified test results
 
-Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5 (staged, not committed):
+Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5 (not committed):
 
 | Check | Result |
 |-------|--------|
-| `pytest` | 16 passed |
-| `ruff check .` / `ruff format --check .` | All checks passed; 22 files formatted |
-| `pre-commit run --all-files` | All 10 hooks passed |
+| `pytest` | 64 passed (16 acquisition/package + 48 preprocessing) |
+| `ruff check .` / `ruff format --check .` | All checks passed; 25 files formatted |
+| `pre-commit run --all-files` | All 10 hooks passed (incl. Gitleaks) |
 | `pip-audit --skip-editable` | No known vulnerabilities found |
-| `python examples/acquisition_demo.py` | 3 images loaded, corrupted file skipped, 20/20 video frames read |
+| `python examples/preprocessing_demo.py` | Runs; PSNR vs clean on the synthetic image: input 21.08, Gaussian k5 31.90, median k3 33.74, bilateral 33.30, NL-means 22.16 dB; 2 comparison PNGs written |
 | GitHub Actions | Not executed (KI-004) |
 
 ## Next recommended action
 
-Wait for the maintainer to request Phase 02 (Image Preprocessing). Do not start it unprompted. See [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
+Maintainer reviews Phase 02 (`src/visionqc/preprocessing.py`, tests, demo). After approval:
+mark Phase 02 `COMPLETED`, commit. Do not start Phase 03 without explicit approval.

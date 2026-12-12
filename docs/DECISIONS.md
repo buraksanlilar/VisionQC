@@ -62,3 +62,19 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   new learning notes. Each phase is implemented end to end, then stops at the approval gate.
 - **Consequences:** `docs/LEARNING.md` and `docs/learning-notes/` are frozen (kept as history).
   One phase at a time and the approval gate are unchanged.
+
+## ADR-006 — Preprocessing pipelines as JSON step lists
+
+- **Date:** 2026-12-12 · **Status:** Accepted (pending Phase 02 approval)
+- **Context:** Phase 02 requires preprocessing to be configurable from data, not code.
+- **Alternatives:** YAML (comments, but needs PyYAML and safe-loading care); TOML (stdlib
+  `tomllib` reads it, but nested lists of tables are awkward for ordered steps); Python config
+  files (code, not data).
+- **Decision:** JSON via stdlib `json`: `{"steps": [{"op": "median", "ksize": 3}, ...]}`. Each `op`
+  maps to a function in `preprocessing.OPERATIONS`; remaining keys are its keyword arguments.
+  Structure is checked on load (size-capped at 1 MiB); names and parameter values are validated
+  when the pipeline runs, and errors name the failing step.
+- **Advantages:** no new dependency; config maps 1:1 to function signatures; safe to parse.
+- **Disadvantages:** JSON has no comments; parameter documentation lives in the docstrings.
+- **Related:** comparison images are built with OpenCV (`side_by_side`), so Matplotlib stays
+  deferred (ADR-004).

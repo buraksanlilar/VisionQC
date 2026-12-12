@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"op": "gray"},
+    {"op": "median", "ksize": 3},
+    {"op": "gaussian", "ksize": 5, "sigma": 0},
+    {"op": "clahe", "clip_limit": 2.0, "tile_grid_size": 8}
+  ]
+}

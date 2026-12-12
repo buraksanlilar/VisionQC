@@ -2,13 +2,17 @@
 
 _Last updated: 2026-12-12_
 
-- **Phase:** 01 `COMPLETED` (approved 2026-12-12); Phase 02 `NOT_STARTED`
-- **Step:** —
-- **Most recent completed task:** T-0107 (Phase 01 tests + docs)
-- **Recently modified:** `src/visionqc/acquisition.py`, `tests/test_acquisition.py`, `examples/acquisition_demo.py`, `pyproject.toml`, CLAUDE.md, docs
+- **Phase:** 02 `AWAITING_APPROVAL`
+- **Step:** approval gate
+- **Most recent completed task:** T-0204 (Phase 02 tests + docs)
+- **Recently modified:** `src/visionqc/preprocessing.py`, `tests/test_preprocessing.py`,
+  `examples/preprocessing_demo.py`, `examples/preprocessing.json`, docs
 - **Key decisions:** ADR-001 Python 3.12 · ADR-002 `src` layout + venv/pip ·
-  ADR-003 Gitleaks binary (not gitleaks-action, which is proprietary) · ADR-004 deps per phase · ADR-005 no teaching workflow
-- **Unresolved:** CI blocked by GitHub account billing lock (KI-004); workflow disabled on GitHub — re-enable only when the maintainer says so. Exercises/knowledge checks only on request.
-- **Latest tests:** pytest 16 passed; ruff clean; pre-commit 10/10; pip-audit clean
-- **Exact next action:** wait — start Phase 02 only when the maintainer explicitly asks
-- **Approval required:** yes — maintainer must request Phase 02
+  ADR-003 Gitleaks binary · ADR-004 deps per phase (Matplotlib still deferred) · ADR-005 no teaching ·
+  ADR-006 JSON pipeline step lists
+- **Notable finding:** `cv2.convertScaleAbs` takes the absolute value before saturating
+  (0 − 50 → 50); `brightness_contrast` uses NumPy clipping instead (regression test added).
+- **Unresolved:** CI blocked by GitHub billing lock (KI-004), workflow disabled. KI-007 NL-means vs impulse noise.
+- **Latest tests:** pytest 64 passed; ruff clean; see PROGRESS for pre-commit / pip-audit
+- **Exact next action:** wait for maintainer review of Phase 02; on approval mark `COMPLETED` and commit
+- **Approval required:** yes

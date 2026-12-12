@@ -1,13 +1,20 @@
 # Architecture
 
-## Current architecture (Phase 01)
+## Current architecture (Phase 02, awaiting approval)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
   skips bad files with a warning), `iter_frames` / `video_info` (video file **or** camera index
   through one `cv2.VideoCapture` path; URLs/pipelines rejected), `show` (`cv2.imshow`).
 - Images are `uint8` NumPy arrays, BGR `(H, W, 3)` or gray `(H, W)`.
-- `examples/acquisition_demo.py` — runnable demo on synthetic data.
+- `src/visionqc/preprocessing.py` — functions `f(image, **params) -> image`: `to_gray`, `resize`,
+  `gaussian_blur`, `median_blur`, `bilateral_filter`, `equalize_hist`, `clahe` (contrast ops work
+  on the LAB L channel for color), `brightness_contrast`, `denoise` (NL-means).
+  `OPERATIONS` maps config names to functions; `apply_pipeline(image, steps)` runs a list of
+  `{"op": name, **params}` steps; `load_pipeline(path)` reads them from JSON (ADR-006).
+  `side_by_side` builds labelled comparison images with OpenCV.
+- `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`) —
+  runnable demos on synthetic data.
 
 ```
 VisionQC/
@@ -63,7 +70,7 @@ Not every image passes through every stage: the stages run per product are selec
 | Topic | Phase |
 |-------|-------|
 | Input source interface | 01 |
-| Configuration format | 02–03 |
+| Configuration format | 02 (JSON pipeline steps, ADR-006); inspection profiles later |
 | Structured inspection result | 12 |
 | Threading model (producer-consumer) | 13 |
 | GUI ↔ engine boundary (signals, worker threads) | 14 |

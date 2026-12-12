@@ -9,7 +9,7 @@ Every phase's prerequisite includes approval of the previous phase.
 |---|-------|--------|
 | 00 | Project Initialization | COMPLETED |
 | 01 | Image Acquisition | COMPLETED |
-| 02 | Image Preprocessing | NOT_STARTED |
+| 02 | Image Preprocessing | AWAITING_APPROVAL |
 | 03 | Thresholding and Segmentation | NOT_STARTED |
 | 04 | Object Detection and Contour Analysis | NOT_STARTED |
 | 05 | Geometric Analysis and Measurement | NOT_STARTED |
@@ -77,13 +77,18 @@ corrupted-file handling; display helper; camera source sharing the video interfa
 - [x] Maintainer approval (2026-12-12)
 **Deliverable:** reusable `acquisition` module + working example.
 
-## Phase 02 — Image Preprocessing · `NOT_STARTED`
+## Phase 02 — Image Preprocessing · `AWAITING_APPROVAL`
 
 **Objectives:** configurable preprocessing operations with visual comparisons.
 **Learning:** convolution, kernels, spatial filtering, histograms, noise, contrast.
 **Tasks:** grayscale, resize, Gaussian/median/bilateral filters, histogram equalization, CLAHE,
 brightness/contrast, noise reduction; side-by-side comparison figures.
-**Acceptance criteria:** operations configurable from data (not code); tests on synthetic noisy images.
+**Acceptance criteria**
+
+- [x] Operations configurable from data: JSON pipeline (`examples/preprocessing.json`), ADR-006
+- [x] Tests on synthetic noisy images (Gaussian and salt-and-pepper noise, low contrast)
+- [x] Side-by-side comparison images (`examples/preprocessing_demo.py`)
+- [ ] Maintainer approval
 **Deliverable:** `preprocessing` module.
 
 ## Phase 03 — Thresholding and Segmentation · `NOT_STARTED`

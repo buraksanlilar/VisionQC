@@ -8,11 +8,19 @@ Completed tasks of finished phases are archived at the bottom.
 | ID | Phase | Description | Depends on | Acceptance criteria |
 |----|-------|-------------|------------|---------------------|
 
+## Awaiting approval
+
+| ID | Phase | Description | Depends on | Result |
+|----|-------|-------------|------------|--------|
+| T-0201 | 02 | `preprocessing.py`: gray, resize, Gaussian/median/bilateral, equalize, CLAHE, brightness/contrast, NL-means denoise | — | Done, awaiting approval |
+| T-0202 | 02 | JSON pipeline: `load_pipeline()`, `apply_pipeline()` with per-step errors | T-0201 | Done, awaiting approval |
+| T-0203 | 02 | `side_by_side()` comparison image + `examples/preprocessing_demo.py` | T-0201 | Done, awaiting approval |
+| T-0204 | 02 | Tests on synthetic noisy images + docs | T-0201..3 | 64 passed, ruff clean |
+
 ## Ready
 
 | ID | Phase | Description | Depends on | Acceptance criteria |
 |----|-------|-------------|------------|---------------------|
-
 
 ## Blocked
 

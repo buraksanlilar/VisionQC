@@ -8,6 +8,9 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.preprocessing`: grayscale, resize, Gaussian/median/bilateral filters, histogram
+  equalization, CLAHE, brightness/contrast, NL-means denoising; JSON-configured pipelines and
+  side-by-side comparison images; tests on synthetic noisy images and a demo (Phase 02).
 - `visionqc.acquisition`: validated image loading, folder iteration, video/camera frame
   reading and metadata, display helper; tests and a camera-free demo (Phase 01).
 - Runtime dependencies: `numpy`, `opencv-python`.
