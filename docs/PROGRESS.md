@@ -1,13 +1,14 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** 01 — Image Acquisition (`AWAITING_APPROVAL`)
-- **Current step:** 6 — Approval gate
+- **Current phase:** none active — Phase 01 completed; Phase 02 not started (awaiting maintainer go-ahead)
+- **Current step:** —
 - **Last updated:** 2026-12-12
 
 ## Completed phases
 
 - Phase 00 — Project Initialization (approved 2026-12-12; CI verification deferred, KI-004)
+- Phase 01 — Image Acquisition (approved 2026-12-12; camera path untested, KI-006)
 
 ## Completed tasks (Phase 00)
 
@@ -17,7 +18,7 @@ pre-commit with Gitleaks, CI security workflow, Dependabot. Details in [TASKS.md
 
 ## Active tasks
 
-None — Phase 01 tasks T-0101 … T-0107 done, awaiting approval.
+None.
 
 ## Pending tasks
 
@@ -46,4 +47,4 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 ## Next recommended action
 
-Maintainer reviews and approves Phase 01; then Phase 02 (Image Preprocessing) on request. See [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
+Wait for the maintainer to request Phase 02 (Image Preprocessing). Do not start it unprompted. See [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
