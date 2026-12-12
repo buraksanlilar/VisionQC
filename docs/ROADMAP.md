@@ -8,7 +8,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | # | Phase | Status |
 |---|-------|--------|
 | 00 | Project Initialization | COMPLETED |
-| 01 | Image Acquisition | NOT_STARTED |
+| 01 | Image Acquisition | AWAITING_APPROVAL |
 | 02 | Image Preprocessing | NOT_STARTED |
 | 03 | Thresholding and Segmentation | NOT_STARTED |
 | 04 | Object Detection and Contour Analysis | NOT_STARTED |
@@ -62,14 +62,19 @@ Git workflow, modular architecture, secret scanning and supply-chain basics.
 
 ---
 
-## Phase 01 — Image Acquisition · `NOT_STARTED`
+## Phase 01 — Image Acquisition · `AWAITING_APPROVAL`
 
 **Objectives:** load images, folders and videos reliably; optional camera behind the same interface.
 **Learning:** pixels, dimensions, channels, BGR vs RGB, NumPy arrays, dtypes, video frames, FPS, resolution.
 **Tasks:** image loading with validation; folder iteration; video frame reading; metadata extraction;
 corrupted-file handling; display helper; camera source sharing the video interface; example script.
-**Acceptance criteria:** invalid/corrupted inputs raise clear errors; tests with synthetic images
-and a generated video; example app runs without a camera.
+**Acceptance criteria**
+
+- [x] Invalid/corrupted inputs raise clear errors
+- [x] Tests with synthetic images and a generated video
+- [x] Example app runs without a camera
+- [ ] Camera path verified on real hardware — not tested (no camera used); same code path as video
+- [ ] Maintainer approval
 **Deliverable:** reusable `acquisition` module + working example.
 
 ## Phase 02 — Image Preprocessing · `NOT_STARTED`

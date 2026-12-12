@@ -8,6 +8,9 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.acquisition`: validated image loading, folder iteration, video/camera frame
+  reading and metadata, display helper; tests and a camera-free demo (Phase 01).
+- Runtime dependencies: `numpy`, `opencv-python`.
 - Project skeleton: `pyproject.toml`, `src/visionqc` package, smoke test.
 - Development tooling: pytest, Ruff, pre-commit, pip-audit.
 - Project documentation: CLAUDE.md, SECURITY.md, CONTRIBUTING.md, roadmap, progress,
@@ -15,6 +18,7 @@ All notable changes are documented here. Format based on
 
 ### Changed
 
+- Teaching workflow removed; phases are implemented end to end (ADR-005).
 - GitHub Actions `security` workflow disabled until the account billing lock is resolved.
 
 ### Security

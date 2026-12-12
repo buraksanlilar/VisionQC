@@ -1,14 +1,19 @@
 # Architecture
 
-## Current architecture (Phase 00)
+## Current architecture (Phase 01)
 
-Only the package skeleton exists: `src/visionqc/__init__.py` exposes `__version__`.
-No inspection modules are implemented.
+- `src/visionqc/acquisition.py` — functions only:
+  `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
+  skips bad files with a warning), `iter_frames` / `video_info` (video file **or** camera index
+  through one `cv2.VideoCapture` path; URLs/pipelines rejected), `show` (`cv2.imshow`).
+- Images are `uint8` NumPy arrays, BGR `(H, W, 3)` or gray `(H, W)`.
+- `examples/acquisition_demo.py` — runnable demo on synthetic data.
 
 ```
 VisionQC/
 ├── src/visionqc/      # importable package (src layout)
 ├── tests/             # pytest tests
+├── examples/          # runnable demo scripts
 ├── docs/              # project documentation
 ├── .github/           # CI security workflow, Dependabot
 └── pyproject.toml     # metadata, dependencies, tool config

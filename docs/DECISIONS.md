@@ -51,3 +51,14 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
 - **Decision:** Phase 00 installs dev tools only. OpenCV, NumPy and Matplotlib are added in
   Phase 01 when first used; each later dependency is justified by an ADR.
 - **Reasons:** minimal attack surface and install time; every dependency has a visible reason.
+- **Update (Phase 01):** only `opencv-python` and `numpy` were needed; Matplotlib is deferred
+  until a phase needs figures. `opencv-python` (with GUI) chosen over `-headless` for `cv2.imshow`;
+  revisit in Phase 14 if it conflicts with PySide6.
+
+## ADR-005 — No teaching workflow
+
+- **Date:** 2026-12-12 · **Status:** Accepted (maintainer decision)
+- **Decision:** Drop the educational objective. No theory lessons, exercises, knowledge checks or
+  new learning notes. Each phase is implemented end to end, then stops at the approval gate.
+- **Consequences:** `docs/LEARNING.md` and `docs/learning-notes/` are frozen (kept as history).
+  One phase at a time and the approval gate are unchanged.

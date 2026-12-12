@@ -6,3 +6,5 @@
 | KI-002 | Low | Tech debt | No dependency lock file; installs use lower bounds, so versions may drift (ADR-002). | — |
 | KI-003 | Low | Maintenance | Gitleaks version and SHA-256 in CI are updated manually; Dependabot does not track them. | — |
 | KI-004 | Medium | Blocked | CI jobs not started: GitHub account locked due to a billing issue (run on 2026-12-12). Workflow itself unverified. Workflow **disabled** on GitHub until the maintainer re-enables it (`gh workflow enable security`). | T-011 |
+| KI-005 | Low | Limitation | Only half-truncated PNG/JPEG files are verified to fail; a JPEG truncated near its end may decode partially (missing rows filled) without an error. | T-0102 |
+| KI-006 | Low | Untested | Camera path of `iter_frames`/`video_info` and `show()` not exercised (no camera/display in tests). | T-0104 |

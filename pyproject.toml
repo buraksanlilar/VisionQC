@@ -10,7 +10,10 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 # Runtime dependencies are added phase by phase, only when first needed.
-dependencies = []
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python>=4.10",
+]
 
 [project.optional-dependencies]
 dev = [

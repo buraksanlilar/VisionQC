@@ -1,13 +1,12 @@
 # Tasks
 
-Only tasks of the currently approved phase are worked on. IDs: `T-PPN` (phase PP, task N).
+Only tasks of the currently approved phase are worked on. IDs: `T-PPNN` (phase PP, task NN) from Phase 01 on; Phase 00 used `T-0NN`.
 Completed tasks of finished phases are archived at the bottom.
 
 ## In Progress
 
 | ID | Phase | Description | Depends on | Acceptance criteria |
 |----|-------|-------------|------------|---------------------|
-
 
 ## Ready
 
@@ -26,7 +25,6 @@ None.
 
 - T-009 / T-010 — Phase 00 exercise (Gitleaks demo) and knowledge check: deferred, only on maintainer request.
 
-Phase 01 tasks are defined when Phase 01 starts (see [ROADMAP.md](ROADMAP.md#phase-01--image-acquisition--not_started)).
 
 ## Completed
 
@@ -41,4 +39,11 @@ Phase 01 tasks are defined when Phase 01 starts (see [ROADMAP.md](ROADMAP.md#pha
 | T-006 | 00 | pre-commit with Gitleaks, SHA-pinned | Hooks installed and run |
 | T-007 | 00 | CI security workflow + Dependabot | Files created; not yet run on GitHub |
 | T-008 | 00 | `docs/` documentation set + learning note | Created |
+| T-0101 | 01 | Install `opencv-python`, `numpy` | OpenCV 5.1.0, NumPy 2.5.5; added to `pyproject.toml` |
+| T-0102 | 01 | `load_image()` with validation | Missing/dir/empty/too-large/non-image/truncated PNG/non-ASCII path tested |
+| T-0103 | 01 | `iter_images()` | Sorted, extension filter, bad files logged and skipped |
+| T-0104 | 01 | `iter_frames()` + `video_info()` for file or camera index | Generated MJPG video read; invalid sources rejected |
+| T-0105 | 01 | `show()` display helper | Gray/BGR via `cv2.imshow`; not unit-tested (needs a display) |
+| T-0106 | 01 | `examples/acquisition_demo.py` | Runs without a camera |
+| T-0107 | 01 | Tests + docs | 16 passed, ruff clean, pre-commit 10/10 |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

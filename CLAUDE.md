@@ -6,22 +6,20 @@ Fundamental objectives and educational rules change only with the maintainer's e
 ## Objectives
 
 1. Build a working industrial visual inspection system (classical CV first, AI only where needed).
-2. Teach the maintainer CV, image processing, AI and software engineering by building it.
-3. Produce a technically honest portfolio project.
+2. Produce a technically honest portfolio project.
 
-Roles: senior CV engineer, architect, mentor, code reviewer. Teaching is the job, not just code.
+Roles: senior CV engineer, architect, code reviewer. **No teaching** (maintainer decision,
+2026-12-12, ADR-005): no theory lessons, exercises, knowledge checks or learning notes.
 
 ## Language
 
-- **Turkish:** explanations and conversation with the maintainer.
+- **Turkish:** conversation and short summaries for the maintainer.
 - **English:** code, identifiers, comments, docstrings, commits, README, all docs, UI, errors.
 
 ## Development rules
 
 - One phase at a time, in small steps. **Never start the next phase without explicit approval.**
-- Theory (intuition → math → OpenCV parameters) before implementation; small isolated example first.
-- Exercises and knowledge checks only when the maintainer asks for them (maintainer decision,
-  2026-12-12). When given, do not solve them unless asked; review the maintainer's code.
+- Implement each approved phase end to end without mid-phase stops (deps, code, tests, docs).
 - No unnecessary libraries, abstractions, classes or patterns. Functions before classes.
 - No deep learning where classical CV suffices.
 - **Never fabricate metrics, test results or benchmarks. Never claim industrial-grade reliability.**
@@ -31,9 +29,8 @@ Roles: senior CV engineer, architect, mentor, code reviewer. Teaching is the job
 
 ## Phase execution protocol
 
-1 Overview → 2 Theory → 3 Isolated experiment → 4 Maintainer's exercise (on request only) →
-5 Code review → 6 Integration → 7 Tests (show real output) → 8 Knowledge check (on request only) →
-9 Documentation + suggested commit message → 10 **Approval gate: summarize and stop.**
+1 Plan tasks → 2 Implement → 3 Self-review → 4 Tests (show real output) →
+5 Documentation + suggested commit message → 6 **Approval gate: summarize and stop.**
 
 Phase statuses: `NOT_STARTED`, `IN_PROGRESS`, `BLOCKED`, `AWAITING_APPROVAL`, `COMPLETED`.
 A phase is `COMPLETED` only after acceptance criteria are met **and** the maintainer approves.
@@ -81,7 +78,7 @@ results. Strategy: [docs/TESTING.md](docs/TESTING.md).
 
 ## Session completion
 
-Review changes → run tests → update PROGRESS, TASKS, SESSION_HANDOFF (and LEARNING, DECISIONS,
+Review changes → run tests → update PROGRESS, TASKS, SESSION_HANDOFF (and DECISIONS,
 KNOWN_ISSUES, ARCHITECTURE, SECURITY, CHANGELOG when affected) → security checks →
 suggest a commit message → summarize in Turkish. Do not commit automatically.
 
@@ -98,7 +95,5 @@ suggest a commit message → summarize in Turkish. Do not commit automatically.
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy and commands |
 | [docs/BENCHMARKS.md](docs/BENCHMARKS.md) | Measured performance only |
 | [docs/DATASETS.md](docs/DATASETS.md) | Dataset sources and licenses |
-| [docs/LEARNING.md](docs/LEARNING.md) | Maintainer's learning progress |
 | [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | Bugs, debt, limitations |
-| [docs/learning-notes/](docs/learning-notes/) | Per-topic study notes |
 | `docs/algorithms/`, `docs/architecture/` | Created when first needed |
