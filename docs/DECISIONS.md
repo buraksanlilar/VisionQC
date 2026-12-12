@@ -65,7 +65,7 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
 
 ## ADR-006 — Preprocessing pipelines as JSON step lists
 
-- **Date:** 2026-12-12 · **Status:** Accepted (pending Phase 02 approval)
+- **Date:** 2026-12-12 · **Status:** Accepted
 - **Context:** Phase 02 requires preprocessing to be configurable from data, not code.
 - **Alternatives:** YAML (comments, but needs PyYAML and safe-loading care); TOML (stdlib
   `tomllib` reads it, but nested lists of tables are awkward for ordered steps); Python config

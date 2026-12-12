@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 02, awaiting approval)
+## Current architecture (Phase 02)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,

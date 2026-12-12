@@ -2,8 +2,8 @@
 
 _Last updated: 2026-12-12_
 
-- **Phase:** 02 `AWAITING_APPROVAL`
-- **Step:** approval gate
+- **Phase:** 02 `COMPLETED` (approved 2026-12-12); Phase 03 `NOT_STARTED`
+- **Step:** —
 - **Most recent completed task:** T-0204 (Phase 02 tests + docs)
 - **Recently modified:** `src/visionqc/preprocessing.py`, `tests/test_preprocessing.py`,
   `examples/preprocessing_demo.py`, `examples/preprocessing.json`, docs
@@ -14,5 +14,5 @@ _Last updated: 2026-12-12_
   (0 − 50 → 50); `brightness_contrast` uses NumPy clipping instead (regression test added).
 - **Unresolved:** CI blocked by GitHub billing lock (KI-004), workflow disabled. KI-007 NL-means vs impulse noise.
 - **Latest tests:** pytest 64 passed; ruff clean; see PROGRESS for pre-commit / pip-audit
-- **Exact next action:** wait for maintainer review of Phase 02; on approval mark `COMPLETED` and commit
-- **Approval required:** yes
+- **Exact next action:** wait — start Phase 03 only when the maintainer explicitly asks
+- **Approval required:** yes — maintainer must request Phase 03

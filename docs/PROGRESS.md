@@ -1,14 +1,15 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** Phase 02 — Image Preprocessing · `AWAITING_APPROVAL`
-- **Current step:** approval gate (implementation, tests and docs done)
+- **Current phase:** none active — Phase 02 completed; Phase 03 not started (awaiting maintainer go-ahead)
+- **Current step:** —
 - **Last updated:** 2026-12-12
 
 ## Completed phases
 
 - Phase 00 — Project Initialization (approved 2026-12-12; CI verification deferred, KI-004)
 - Phase 01 — Image Acquisition (approved 2026-12-12; camera path untested, KI-006)
+- Phase 02 — Image Preprocessing (approved 2026-12-12)
 
 ## Completed tasks (Phase 00)
 
@@ -18,7 +19,7 @@ pre-commit with Gitleaks, CI security workflow, Dependabot. Details in [TASKS.md
 
 ## Active tasks
 
-T-0201 … T-0204 (Phase 02) done, awaiting maintainer review. See [TASKS.md](TASKS.md).
+None.
 
 ## Pending tasks
 
@@ -34,7 +35,7 @@ Exercises and knowledge checks are given only on the maintainer's request (T-009
 
 ## Latest verified test results
 
-Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5 (not committed):
+Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5:
 
 | Check | Result |
 |-------|--------|
@@ -47,5 +48,4 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 ## Next recommended action
 
-Maintainer reviews Phase 02 (`src/visionqc/preprocessing.py`, tests, demo). After approval:
-mark Phase 02 `COMPLETED`, commit. Do not start Phase 03 without explicit approval.
+Wait for the maintainer to request Phase 03 (Thresholding and Segmentation). Do not start it unprompted.
