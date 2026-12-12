@@ -53,4 +53,8 @@ None.
 | T-0302 | 03 | Segmentation steps in JSON pipelines (`apply_pipeline(..., operations)`, ADR-007) + `examples/segmentation.json` | Done |
 | T-0303 | 03 | Lighting comparison experiment `examples/segmentation_demo.py` + `docs/algorithms/segmentation.md` | Done |
 | T-0304 | 03 | Tests with known masks + docs | 93 passed, ruff clean |
+| T-0401 | 04 | `detection.py`: Sobel magnitude, Canny, `find_objects` (contours, hierarchy holes, boxes, centroid), `count_components`, `remove_small`, `annotate` | Done |
+| T-0402 | 04 | Detection steps in JSON pipelines (`detection.OPERATIONS`) + `examples/detection.json` | Done |
+| T-0403 | 04 | `examples/detection_demo.py` known-count evaluation + `docs/algorithms/detection.md` | 20/20 scenes exact |
+| T-0404 | 04 | Tests + docs | 121 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

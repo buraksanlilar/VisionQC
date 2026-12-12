@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 03)
+## Current architecture (Phase 04)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -18,8 +18,14 @@
   `apply_mask`; morphology `erode`, `dilate`, `opening`, `closing`; `mask_iou` for evaluation.
   `segmentation.OPERATIONS` extends the preprocessing op table so one JSON pipeline goes from
   image to mask (ADR-007).
+- `src/visionqc/detection.py` — `sobel` (gradient magnitude), `canny`; `find_objects(mask)` →
+  list of `DetectedObject` (frozen dataclass: contour, area, bbox, rotated box, centroid, holes;
+  ADR-008) from `RETR_CCOMP` contours; `count_components`, `remove_small` (connected
+  components); `annotate` draws results on a copy. `detection.OPERATIONS` adds `sobel`, `canny`,
+  `remove_small` to the pipeline table.
 - `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
-  `examples/segmentation_demo.py` (+ `segmentation.json`) — runnable demos on synthetic data.
+  `examples/segmentation_demo.py` (+ `segmentation.json`), `examples/detection_demo.py`
+  (+ `detection.json`) — runnable demos on synthetic data.
 
 ```
 VisionQC/

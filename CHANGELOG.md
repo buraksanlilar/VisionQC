@@ -8,6 +8,9 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.detection`: Sobel and Canny edges, contour-based object detection with boxes,
+  rotated boxes, centroids and hole counts, connected-component counting, small-object removal,
+  annotation; known-count demo and tests (Phase 04).
 - `visionqc.segmentation`: fixed, Otsu and adaptive thresholds, HSV color range with hue
   wrap-around, masking, erosion/dilation/opening/closing, mask IoU; segmentation steps in JSON
   pipelines; lighting comparison demo and tests with known masks (Phase 03).

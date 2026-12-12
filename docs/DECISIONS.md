@@ -93,3 +93,15 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   the same validation.
 - **Consequences:** one config file per setup; the default op table stays preprocessing-only.
   Later phases extend the table the same way.
+
+## ADR-008 — Detected objects as a frozen dataclass
+
+- **Date:** 2026-12-12 · **Status:** Accepted
+- **Context:** `find_objects` returns several values per object (contour, area, boxes, centroid,
+  holes); later phases (measurement, decisions, GUI) consume them.
+- **Alternatives:** tuples (positional, easy to misread); dicts (no type hints, typos pass
+  silently); a class with methods (behaviour belongs in functions per ARCHITECTURE principles).
+- **Decision:** `DetectedObject`, a frozen `dataclass` holding data only; computations stay in
+  functions. Detection ops extend the pipeline table like ADR-007 (`detection.OPERATIONS`).
+- **Consequences:** named, typed, immutable results; adding a field later is backward compatible
+  for keyword access.

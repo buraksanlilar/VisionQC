@@ -11,7 +11,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 01 | Image Acquisition | COMPLETED |
 | 02 | Image Preprocessing | COMPLETED |
 | 03 | Thresholding and Segmentation | COMPLETED |
-| 04 | Object Detection and Contour Analysis | NOT_STARTED |
+| 04 | Object Detection and Contour Analysis | COMPLETED |
 | 05 | Geometric Analysis and Measurement | NOT_STARTED |
 | 06 | Camera Geometry and Calibration | NOT_STARTED |
 | 07 | Template Matching | NOT_STARTED |
@@ -98,12 +98,16 @@ erosion/dilation/opening/closing; lighting comparison experiment.
 - [x] Maintainer approval (2026-12-12)
 **Deliverable:** `segmentation` module.
 
-## Phase 04 — Object Detection and Contour Analysis · `NOT_STARTED`
+## Phase 04 — Object Detection and Contour Analysis · `COMPLETED`
 
 **Objectives:** detect, count and annotate objects.
 **Tasks:** edges, contours, counting, bounding/rotated boxes, centroids, small-object filtering, visualization.
-**Acceptance criteria:** correct counts on synthetic images with known object counts.
-**Deliverable:** object detection and annotation application.
+**Acceptance criteria**
+
+- [x] Correct counts on synthetic images with known object counts (tests: 10 random scenes +
+  noisy pipeline scene; demo: 20/20 scenes, [algorithms/detection.md](algorithms/detection.md))
+- [x] Maintainer approval (2026-12-12)
+**Deliverable:** object detection and annotation application (`examples/detection_demo.py`).
 
 ## Phase 05 — Geometric Analysis and Measurement · `NOT_STARTED`
 
