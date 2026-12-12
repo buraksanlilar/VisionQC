@@ -1,13 +1,13 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** 00 — Project Initialization (`IN_PROGRESS`)
-- **Current step:** Step 7 — first push and CI verification
+- **Current phase:** none active — Phase 00 completed; Phase 01 not started (awaiting maintainer go-ahead)
+- **Current step:** —
 - **Last updated:** 2026-12-12
 
 ## Completed phases
 
-None.
+- Phase 00 — Project Initialization (approved 2026-12-12; CI verification deferred, KI-004)
 
 ## Completed tasks (Phase 00)
 
@@ -17,11 +17,12 @@ pre-commit with Gitleaks, CI security workflow, Dependabot. Details in [TASKS.md
 
 ## Active tasks
 
-- T-011 — first commit and push (approved 2026-12-12), observe CI
+None.
 
 ## Pending tasks
 
-- T-012 — enable GitHub security settings (maintainer)
+- T-012 — enable GitHub security settings (maintainer, optional)
+- T-013 — re-enable CI after billing fix (on request)
 
 Exercises and knowledge checks are given only on the maintainer's request (T-009/T-010 deferred).
 
@@ -44,4 +45,4 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, files staged (not committ
 
 ## Next recommended action
 
-Verify CI on GitHub, maintainer enables GitHub security settings, then Phase 00 approval. See [SESSION_HANDOFF.md](SESSION_HANDOFF.md).
+Wait for the maintainer to request Phase 01 (Image Acquisition). Do not start it unprompted. See [SESSION_HANDOFF.md](SESSION_HANDOFF.md).

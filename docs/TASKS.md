@@ -7,19 +7,22 @@ Completed tasks of finished phases are archived at the bottom.
 
 | ID | Phase | Description | Depends on | Acceptance criteria |
 |----|-------|-------------|------------|---------------------|
-| T-011 | 00 | First commit + push, observe CI | T-008 | CI `security` workflow green on GitHub |
+
 
 ## Ready
 
 | ID | Phase | Description | Depends on | Acceptance criteria |
 |----|-------|-------------|------------|---------------------|
-| T-012 | 00 | Enable GitHub Secret Scanning, Push Protection, Dependabot alerts, private vulnerability reporting | T-011 | Settings enabled by maintainer |
+
 
 ## Blocked
 
 None.
 
 ## Backlog
+
+- T-012 — maintainer enables GitHub Secret Scanning, Push Protection, Dependabot alerts, private vulnerability reporting (optional, any time).
+- T-013 — re-enable `security` workflow and verify CI green once the billing lock is resolved (KI-004). Only on maintainer request.
 
 - T-009 / T-010 — Phase 00 exercise (Gitleaks demo) and knowledge check: deferred, only on maintainer request.
 
@@ -38,3 +41,4 @@ Phase 01 tasks are defined when Phase 01 starts (see [ROADMAP.md](ROADMAP.md#pha
 | T-006 | 00 | pre-commit with Gitleaks, SHA-pinned | Hooks installed and run |
 | T-007 | 00 | CI security workflow + Dependabot | Files created; not yet run on GitHub |
 | T-008 | 00 | `docs/` documentation set + learning note | Created |
+| T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

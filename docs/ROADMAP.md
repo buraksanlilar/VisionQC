@@ -7,7 +7,7 @@ Every phase's prerequisite includes approval of the previous phase.
 
 | # | Phase | Status |
 |---|-------|--------|
-| 00 | Project Initialization | IN_PROGRESS |
+| 00 | Project Initialization | COMPLETED |
 | 01 | Image Acquisition | NOT_STARTED |
 | 02 | Image Preprocessing | NOT_STARTED |
 | 03 | Thresholding and Segmentation | NOT_STARTED |
@@ -32,7 +32,7 @@ Every phase's prerequisite includes approval of the previous phase.
 
 ---
 
-## Phase 00 — Project Initialization · `IN_PROGRESS`
+## Phase 00 — Project Initialization · `COMPLETED`
 
 **Objectives:** clean, reproducible, secure development environment; persistent documentation.
 **Prerequisites:** none.
@@ -54,8 +54,9 @@ Git workflow, modular architecture, secret scanning and supply-chain basics.
 - [x] Educational workflow documented
 - [x] Security requirements documented
 - [x] Gitleaks + pre-commit configured; GitHub Actions security workflow; Dependabot
-- [ ] First commit pushed and CI observed green (with approval)
-- [ ] Maintainer approval
+- [x] First commit pushed
+- [ ] CI observed green — **deferred**: GitHub account billing lock, workflow disabled (KI-004)
+- [x] Maintainer approval (2026-12-12)
 
 **Deliverable:** a clean environment ready for computer vision development. No algorithms.
 

@@ -13,6 +13,10 @@ All notable changes are documented here. Format based on
 - Project documentation: CLAUDE.md, SECURITY.md, CONTRIBUTING.md, roadmap, progress,
   architecture, decisions, tasks, testing, benchmarks, datasets, learning and handoff docs.
 
+### Changed
+
+- GitHub Actions `security` workflow disabled until the account billing lock is resolved.
+
 ### Security
 
 - Gitleaks secret scanning (pre-commit and CI over full history).
