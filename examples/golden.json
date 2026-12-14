@@ -1,0 +1,7 @@
+{
+  "method": "tolerance",
+  "threshold": 20,
+  "min_area": 12,
+  "sigma": 1.0,
+  "margin": 6
+}

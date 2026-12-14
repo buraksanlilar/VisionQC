@@ -361,3 +361,93 @@ def render_board(layout: Sequence[dict], size: tuple[int, int]) -> np.ndarray:
         if e["type"] == "component":
             img = draw_component(img, e["center"], e["angle"], e.get("scale", 1.0))
     return img
+
+
+DEFECT_KINDS = ("missing", "rotated", "shifted", "particle", "scratch", "open")
+
+
+def add_defects(
+    layout: Sequence[dict],
+    size: tuple[int, int],
+    kinds: Sequence[str],
+    rng: np.random.Generator,
+    min_change: int = 10,
+) -> tuple[np.ndarray, list[tuple[str, np.ndarray]]]:
+    """Render ``layout`` with one defect per entry of ``kinds`` and return the image and,
+    per defect, its kind and ground-truth mask (pixels changed by more than ``min_change``).
+
+    Kinds: ``missing`` (component removed), ``rotated`` (turned 180 deg), ``shifted``
+    (moved 3-5 px), ``particle`` (dark disc, radius 2.5-5 px), ``scratch`` (thin bright line,
+    20-60 px), ``open`` (gap cut into a trace). Component defects use distinct components;
+    painted defects are re-placed until they change at least one pixel.
+    """
+    unknown = set(kinds) - set(DEFECT_KINDS)
+    if unknown:
+        raise ValueError(f"unknown defect kinds {sorted(unknown)}; use {list(DEFECT_KINDS)}")
+    base = [dict(e) for e in layout]
+    golden = render_board(base, size)
+    comps = [i for i, e in enumerate(base) if e["type"] == "component"]
+    traces = [e for e in base if e["type"] == "trace"]
+    picks = list(rng.permutation(comps))
+    if sum(k in ("missing", "rotated", "shifted") for k in kinds) > len(picks):
+        raise ValueError("more component defects than components")
+
+    def changed(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+        return np.where(cv2.absdiff(a, b) > min_change, 255, 0).astype(np.uint8)
+
+    modified = [dict(e) for e in base]
+    truths: list[tuple[str, np.ndarray]] = []
+    for kind in kinds:  # layout defects: each rendered alone against the golden board
+        if kind not in ("missing", "rotated", "shifted"):
+            continue
+        i = int(picks.pop())
+        single = [dict(e) for e in base]
+        if kind == "missing":
+            single[i] = modified[i] = {"type": "removed"}
+        elif kind == "rotated":
+            angle = (base[i]["angle"] + 180.0) % 360.0
+            single[i] = modified[i] = {**base[i], "angle": angle}
+        else:
+            a = rng.uniform(0, 2 * np.pi)
+            d = rng.uniform(3, 5)
+            cx, cy = base[i]["center"]
+            center = (cx + d * np.cos(a), cy + d * np.sin(a))
+            single[i] = modified[i] = {**base[i], "center": center}
+        truths.append((kind, changed(golden, render_board(_drop_removed(single), size))))
+    image = render_board(_drop_removed(modified), size)
+    for kind in kinds:  # painted defects, applied in order
+        if kind not in ("particle", "scratch", "open"):
+            continue
+        if kind == "open" and not traces:
+            raise ValueError("no traces to cut")
+        for _ in range(100):  # retry until the defect is visible (e.g. not dark on dark)
+            candidate = _paint_defect(image.copy(), kind, traces, rng)
+            mask = changed(image, candidate)
+            if mask.any():
+                break
+        else:
+            raise ValueError(f"could not place a visible {kind} defect")
+        image = candidate
+        truths.append((kind, mask))
+    return image, truths
+
+
+def _paint_defect(
+    image: np.ndarray, kind: str, traces: Sequence[dict], rng: np.random.Generator
+) -> np.ndarray:
+    h, w = image.shape
+    if kind == "particle":
+        c = np.array([(rng.uniform(10, w - 10), rng.uniform(10, h - 10))])
+        return _blend_local(image, c, 40, disc=rng.uniform(2.5, 5))
+    if kind == "scratch":
+        c, length = (rng.uniform(40, w - 40), rng.uniform(40, h - 40)), rng.uniform(20, 60)
+        return _blend_local(image, rectangle_points(c, length, 1.2, rng.uniform(0, 180)), 225)
+    t = traces[int(rng.integers(len(traces)))]  # open: cut the first (horizontal) segment
+    (x0, y0), (x1, _) = t["points"][0], t["points"][1]
+    x = x0 + rng.uniform(0.2, 0.8) * (x1 - x0)
+    pts = rectangle_points((x, y0), 5, t["width"] + 4, 0)
+    return _blend_local(image, pts, BOARD_INTENSITY["background"])
+
+
+def _drop_removed(layout: Sequence[dict]) -> list[dict]:
+    return [e for e in layout if e["type"] != "removed"]
