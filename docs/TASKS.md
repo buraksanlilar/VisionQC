@@ -69,4 +69,8 @@ None.
 | T-0702 | 07 | `matching.py`: `match_template`, `find_matches` (peaks, NMS, sub-pixel), `Match`, `box_iou`, `annotate_matches` | Done |
 | T-0703 | 07 | `examples/template_matching_demo.py` sensitivity experiments + `docs/algorithms/template_matching.md` | P = R = 1.000 at 0.95 on 30 boards |
 | T-0704 | 07 | Tests + docs | 186 passed, ruff clean |
+| T-0801 | 08 | `synthetic.py`: `random_board`, `render_board` (PCB-like layouts, local-window rendering) | Done |
+| T-0802 | 08 | `registration.py`: `detect_features`, `match_features`, `estimate_homography`, `align`, `corner_error` | Done |
+| T-0803 | 08 | `examples/registration_demo.py` ORB vs SIFT + sweeps, `docs/algorithms/registration.md` | SIFT 30/30 accurate, median 0.20 px |
+| T-0804 | 08 | Tests + docs | 198 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

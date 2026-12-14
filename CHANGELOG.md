@@ -8,6 +8,9 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.registration`: ORB/SIFT features, ratio-test matching, RANSAC homography and
+  image alignment (SIFT default) with a corner-error metric; `visionqc.synthetic` random
+  PCB-like board layouts and rendering; ORB vs SIFT comparison demo, tests (Phase 08).
 - `visionqc.matching`: template matching score maps (higher is better for all methods),
   multi-detection with non-maximum suppression and sub-pixel peaks, match annotation;
   `visionqc.synthetic` anti-aliased coverage rendering and a synthetic IC-like component;

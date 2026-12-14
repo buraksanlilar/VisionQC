@@ -7,8 +7,8 @@ The engine is product-agnostic: which stages run for a product is meant to be se
 inspection profile (configuration), so the same engine can serve different product types.
 PCB inspection (Phase 10) is planned as the first real-dataset application, not the only target.
 
-> **Status: early development (Phases 00–07 completed).**
-> Image acquisition, preprocessing, segmentation, object detection/counting, geometric measurement, camera calibration and template matching are implemented. No inspection or defect detection
+> **Status: early development (Phases 00–08 completed).**
+> Image acquisition, preprocessing, segmentation, object detection/counting, geometric measurement, camera calibration, template matching and image registration are implemented. No inspection or defect detection
 > exists yet; everything under "Planned" below is a goal, not a capability.
 
 ## Implemented
@@ -33,9 +33,13 @@ PCB inspection (Phase 10) is planned as the first real-dataset application, not 
 - **Template matching** (`visionqc.matching`): normalized cross-correlation, multi-detection
   with non-maximum suppression and sub-pixel peaks; sensitivity to threshold, rotation, scale,
   lighting and noise in [docs/algorithms/template_matching.md](docs/algorithms/template_matching.md).
+- **Registration** (`visionqc.registration`): ORB/SIFT features, ratio test, RANSAC
+  homography, alignment to a reference; ORB vs SIFT errors in
+  [docs/algorithms/registration.md](docs/algorithms/registration.md).
 - Demos on synthetic data: `examples/acquisition_demo.py`, `examples/preprocessing_demo.py`,
   `examples/segmentation_demo.py`, `examples/detection_demo.py`, `examples/measurement_demo.py`,
-  `examples/calibration_demo.py`, `examples/template_matching_demo.py`.
+  `examples/calibration_demo.py`, `examples/template_matching_demo.py`,
+  `examples/registration_demo.py`.
 - Tooling: pytest, Ruff, pre-commit, Gitleaks secret scanning, pip-audit, Dependabot.
   The CI workflow exists but is currently disabled (see known issues).
 
@@ -77,6 +81,7 @@ python examples/detection_demo.py --out results       # known-count scenes + ann
 python examples/measurement_demo.py --out results     # measured vs analytic error table + PNG
 python examples/calibration_demo.py --out results     # calibration errors + mm measurement
 python examples/template_matching_demo.py --out results  # detection P/R + sensitivity
+python examples/registration_demo.py --out results    # ORB vs SIFT alignment errors
 ```
 
 A pipeline is a JSON list of steps, e.g. `examples/preprocessing.json` or, from image to mask,
@@ -107,8 +112,8 @@ None yet. Only measured results will be published, in [docs/BENCHMARKS.md](docs/
 
 ## Known limitations
 
-Only acquisition, preprocessing, segmentation, detection, measurement, calibration and template
-matching exist;
+Only acquisition, preprocessing, segmentation, detection, measurement, calibration, template
+matching and registration exist;
 no inspection results yet. Calibration was evaluated on synthetic views only (no real camera).
 Segmentation and detection were evaluated on synthetic scenes only; touching objects are
 counted as one. Camera input is untested,

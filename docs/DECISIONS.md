@@ -163,3 +163,19 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   grows with angle steps; deferred until a phase needs it); feature matching (Phase 08).
 - **Consequences:** simple, fast detector for fixed-pose parts; orientation errors of
   symmetric-looking parts are not caught (KI-016).
+
+## ADR-012 — SIFT + ratio test + RANSAC homography as default registration
+
+- **Date:** 2026-12-14 · **Status:** Accepted
+- **Context:** Phase 09 compares an inspection image with a golden sample pixel by pixel, so
+  the alignment must be sub-pixel to a pixel accurate, not just roughly right.
+- **Decision:** `align` uses SIFT (2000 features), brute-force 2-NN matching with Lowe's ratio
+  0.75, `findHomography` RANSAC 3 px, and refuses results with fewer than 10 inliers. ORB stays
+  selectable. Synthetic PCB-like boards (`random_board`, `render_board`) live in `synthetic`
+  so Phases 08 and 09 share them.
+- **Alternatives:** ORB default (2x faster, but 1–4 px corner errors and coarse at 135°/0.67x,
+  measured); FLANN matching (faster for large sets, not needed at 2000 features); USAC/MAGSAC
+  variants of `findHomography` (not compared yet); ECC refinement (extra step, deferred until
+  an accuracy need is measured).
+- **Consequences:** ≤ 1 px corner error in all measured non-extreme cases at ~55 ms per pair
+  (indicative); planar scenes only (KI-018).

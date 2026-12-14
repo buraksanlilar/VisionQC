@@ -15,7 +15,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 05 | Geometric Analysis and Measurement | COMPLETED |
 | 06 | Camera Geometry and Calibration | COMPLETED |
 | 07 | Template Matching | COMPLETED |
-| 08 | Feature Matching and Image Registration | NOT_STARTED |
+| 08 | Feature Matching and Image Registration | COMPLETED |
 | 09 | Golden Sample Inspection | NOT_STARTED |
 | 10 | PCB Defect Detection | NOT_STARTED |
 | 11 | Industrial Dataset Integration | NOT_STARTED |
@@ -145,12 +145,16 @@ pixel-to-mm with known reference, error analysis.
 - [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
 **Deliverable:** known-component detector (`visionqc.matching`, `examples/template_matching_demo.py`).
 
-## Phase 08 — Feature Matching and Image Registration · `NOT_STARTED`
+## Phase 08 — Feature Matching and Image Registration · `COMPLETED`
 
 **Objectives:** robust alignment of inspection image to reference.
 **Tasks:** ORB and SIFT, BF/KNN matching, ratio test, RANSAC homography, alignment; ORB vs SIFT comparison.
-**Acceptance criteria:** alignment error measured on synthetically transformed images.
-**Deliverable:** image alignment module.
+**Acceptance criteria**
+
+- [x] Alignment error measured on synthetically transformed images (30 random homographies +
+  rotation/scale/ratio/noise sweeps; [algorithms/registration.md](algorithms/registration.md))
+- [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
+**Deliverable:** image alignment module (`visionqc.registration`, `examples/registration_demo.py`).
 
 ## Phase 09 — Golden Sample Inspection · `NOT_STARTED`
 
