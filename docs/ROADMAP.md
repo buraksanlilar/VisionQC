@@ -13,7 +13,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 03 | Thresholding and Segmentation | COMPLETED |
 | 04 | Object Detection and Contour Analysis | COMPLETED |
 | 05 | Geometric Analysis and Measurement | COMPLETED |
-| 06 | Camera Geometry and Calibration | NOT_STARTED |
+| 06 | Camera Geometry and Calibration | COMPLETED |
 | 07 | Template Matching | NOT_STARTED |
 | 08 | Feature Matching and Image Registration | NOT_STARTED |
 | 09 | Golden Sample Inspection | NOT_STARTED |
@@ -121,13 +121,18 @@ shape classification, angle, center, inter-object distance.
 - [x] Maintainer approval (2026-12-12)
 **Deliverable:** annotated measurement image (`examples/measurement_demo.py`).
 
-## Phase 06 — Camera Geometry and Calibration · `NOT_STARTED`
+## Phase 06 — Camera Geometry and Calibration · `COMPLETED`
 
 **Objectives:** understand and demonstrate calibration without hardware.
 **Tasks:** calibration from public/synthetic chessboard images, undistortion, perspective correction,
 pixel-to-mm with known reference, error analysis.
-**Acceptance criteria:** reported reprojection error from a real run; limitations documented.
-**Deliverable:** calibration and perspective correction demo.
+**Acceptance criteria**
+
+- [x] Reprojection error reported from a real run (synthetic views: RMS 0.031 px, holdout
+  0.015–0.078 px; [algorithms/calibration.md](algorithms/calibration.md))
+- [x] Limitations documented (synthetic only, KI-013 … KI-015)
+- [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
+**Deliverable:** calibration and perspective correction demo (`examples/calibration_demo.py`).
 
 ## Phase 07 — Template Matching · `NOT_STARTED`
 

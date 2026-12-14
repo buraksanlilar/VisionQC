@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 05)
+## Current architecture (Phase 06)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -27,10 +27,17 @@
   dataclass: area, perimeter, length, width, aspect ratio, circularity, convex area, solidity,
   angle, centre, hull, vertices); `classify_shape` (rule-based), `distance`, `distance_matrix`,
   `annotate_measurements`. Pixel units, conventions in ADR-009.
-- `src/visionqc/synthetic.py` — supersampled shape masks with analytic geometry (tests, demos).
+- `src/visionqc/synthetic.py` — supersampled shape masks with analytic geometry (tests, demos);
+  `camera_rays` + `render_plane` render an analytic plane (`chessboard_plane`) through a
+  distorted pinhole camera for calibration ground truth (ADR-010).
+- `src/visionqc/calibration.py` — `Calibration` frozen dataclass (camera matrix, distortion,
+  size, RMS, per-view errors, used views); `board_points`, `find_corners` (SB detector, unique
+  corner order), `calibrate`, `undistort`, `undistort_points`, `perspective_warp` (homography),
+  `pixels_per_unit`; JSON `save_calibration` / `load_calibration`.
 - `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
   `examples/segmentation_demo.py` (+ `segmentation.json`), `examples/detection_demo.py`
-  (+ `detection.json`), `examples/measurement_demo.py` — runnable demos on synthetic data.
+  (+ `detection.json`), `examples/measurement_demo.py`, `examples/calibration_demo.py` —
+  runnable demos on synthetic data.
 
 ```
 VisionQC/

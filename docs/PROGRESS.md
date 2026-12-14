@@ -1,9 +1,10 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** none active — Phase 05 completed; Phase 06 not started (awaiting maintainer go-ahead)
+- **Current phase:** Phase 07 next — maintainer approved running Phases 06–09 back to back
+  (2026-12-14), one commit per phase, stopping before Phase 10
 - **Current step:** —
-- **Last updated:** 2026-12-12
+- **Last updated:** 2026-12-14
 
 ## Completed phases
 
@@ -13,6 +14,7 @@
 - Phase 03 — Thresholding and Segmentation (approved 2026-12-12; synthetic evaluation only, KI-008/KI-009)
 - Phase 04 — Object Detection and Contour Analysis (approved 2026-12-12; touching objects merge, KI-010)
 - Phase 05 — Geometric Analysis and Measurement (approved 2026-12-12; pixel units, small-object bias KI-012)
+- Phase 06 — Camera Geometry and Calibration (approved in advance 2026-12-14; synthetic views only, KI-013)
 
 ## Completed tasks (Phase 00)
 
@@ -36,14 +38,15 @@ None.
 
 ## Latest verified test results
 
-Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5:
+Run locally on 2026-12-14, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5:
 
 | Check | Result |
 |-------|--------|
-| `pytest` | 146 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic) |
-| `ruff check .` / `ruff format --check .` | All checks passed; 35 files formatted |
+| `pytest` | 168 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic + 22 calibration) |
+| `ruff check .` / `ruff format --check .` | All checks passed; 40 files formatted |
 | `pre-commit run --all-files` | All 10 hooks passed (incl. Gitleaks) |
 | `pip-audit --skip-editable` | No known vulnerabilities found |
+| `python examples/calibration_demo.py` | RMS 0.031 px (15 views); fx −0.06 %, cx −0.50 px; holdout residual ≤ 0.08 px; mm errors ≤ 0.16 mm after undistort + rectify ([algorithms/calibration.md](algorithms/calibration.md)) |
 | `python examples/measurement_demo.py` | 6/6 shapes classified correctly; area error ≤ +0.44 %, perimeter −0.41 … −1.69 %, angle ≤ 0.03°, centre ≤ 0.224 px ([algorithms/measurement.md](algorithms/measurement.md)) |
 | `python examples/detection_demo.py --scenes 20` | Exact count 20/20, holes 20/20 (unchanged) |
 | acquisition / preprocessing / segmentation demos | Run (unchanged) |
@@ -51,5 +54,4 @@ Run locally on 2026-12-12, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 ## Next recommended action
 
-Wait for the maintainer to request Phase 06 (Camera Geometry and Calibration). Do not start it
-unprompted.
+Phase 07 (Template Matching), as part of the approved Phase 06–09 run.

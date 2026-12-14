@@ -14,3 +14,6 @@
 | KI-010 | Medium | Limitation | Touching or overlapping objects merge into one region and are counted once (demo: 3 discs → 2). No watershed / splitting yet. | T-0403 |
 | KI-011 | Low | Resolved (Phase 05) | `DetectedObject.area` is contour polygon area (20x30 filled rectangle → 551), kept for filtering. Use `measurement.Measurement.area` (pixel count, holes excluded) for measurement. | T-0401, T-0502 |
 | KI-012 | Low | Limitation | Measurement bias on small objects: disc r=5 area +4.4 %, perimeter −5.0 %, circularity 1.156 (>1). `length`/`width` are ~1 px short on axis-aligned edges. Binary masks only, no sub-pixel edges. | T-0502 |
+| KI-013 | Medium | Untested | Calibration and millimetre measurement evaluated on synthetic views only (exact OpenCV distortion model, planar board, no defocus/vignetting). No real camera calibrated. | T-0603 |
+| KI-014 | Low | Limitation | Distortion coefficients are weakly constrained when the board does not reach the image corners: k2 0.087–0.113 vs 0.080 in the demo; with few central views a free k3 went to −0.71 (default now fixes k3). | T-0602 |
+| KI-015 | Low | Limitation | Millimetre results are valid only on the rectified board plane (object height → parallax); `pixels_per_unit` assumes a head-on, undistorted view. Corner order is unique only for patterns with odd `columns + rows`. | T-0602 |

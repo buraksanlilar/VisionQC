@@ -61,4 +61,8 @@ None.
 | T-0502 | 05 | `measurement.py`: area, perimeter, length/width, aspect, circularity, convex hull, solidity, angle, centre, vertices; `classify_shape`; `distance`, `distance_matrix`; `annotate_measurements` | Done |
 | T-0503 | 05 | `examples/measurement_demo.py` error tables + `docs/algorithms/measurement.md` | All 6 shapes classified correctly |
 | T-0504 | 05 | Tests + docs | 146 passed, ruff clean |
+| T-0601 | 06 | `synthetic.py`: `chessboard_plane`, `camera_rays`, `render_plane` (ray-traced distorted pinhole views, exact truth) | Done |
+| T-0602 | 06 | `calibration.py`: `board_points`, `find_corners` (SB, unique order), `calibrate`, `undistort`, `undistort_points`, `perspective_warp`, `pixels_per_unit`, JSON save/load | Done |
+| T-0603 | 06 | `examples/calibration_demo.py` error analysis + mm measurement, `docs/algorithms/calibration.md` | RMS 0.031 px; mm errors ≤ 0.16 |
+| T-0604 | 06 | Tests + docs | 168 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

@@ -1,21 +1,22 @@
 # Session Handoff
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-14_
 
-- **Phase:** 05 `COMPLETED` (approved 2026-12-12); Phase 06 `NOT_STARTED`
+- **Phase:** 06 `COMPLETED` (approved in advance); Phase 07 next. The maintainer approved
+  running Phases 06–09 back to back (2026-12-14), one local commit per phase, stopping before
+  Phase 10 (PCB, real data), which is done together with the maintainer.
 - **Step:** —
-- **Most recent completed task:** T-0504 (Phase 05 tests + docs)
-- **Recently modified:** `src/visionqc/measurement.py`, `src/visionqc/synthetic.py` (new),
-  `tests/test_measurement.py`, `examples/measurement_demo.py`, `docs/algorithms/measurement.md`, docs
-- **Key decisions:** ADR-001 Python 3.12 · ADR-002 `src` layout + venv/pip ·
-  ADR-003 Gitleaks binary · ADR-004 deps per phase (Matplotlib still deferred) · ADR-005 no teaching ·
-  ADR-006 JSON pipeline step lists · ADR-007 segmentation ops share the JSON pipeline ·
-  ADR-008 `DetectedObject` frozen dataclass · ADR-009 measurement conventions + synthetic truth
-- **Notable findings:** raw `arcLength` is orientation-dependent (up to ~7 % high), fixed with
-  `approxPolyDP(1 px)`; `minAreaRect` sides are ~1 px short on axis-aligned edges (kept raw);
-  edges exactly on pixel boundaries tie at 50 % coverage, so test shapes use off-grid centres;
-  small objects are biased (KI-012). KI-011 resolved by `Measurement.area`.
-- **Unresolved:** CI blocked by GitHub billing lock (KI-004), workflow disabled.
-- **Latest tests:** pytest 146 passed; ruff clean; pre-commit 10/10; pip-audit clean
-- **Exact next action:** wait — start Phase 06 only when the maintainer explicitly asks
-- **Approval required:** yes — maintainer must request Phase 06
+- **Most recent completed task:** T-0604 (Phase 06 tests + docs)
+- **Recently modified:** `src/visionqc/calibration.py` (new), `src/visionqc/synthetic.py`
+  (camera rendering), `tests/test_calibration.py`, `examples/calibration_demo.py`,
+  `docs/algorithms/calibration.md`, docs
+- **Key decisions:** ADR-001 … ADR-009 (see DECISIONS) · ADR-010 calibration on ray-traced
+  synthetic views, SB corner detector with unique corner order, k3 fixed by default, JSON storage
+- **Notable findings:** calibration RMS 0.031 px; a free k3 trades off with k2 at the same RMS
+  (test setup: k3 −0.71); perspective dominates mm errors (single scale: up to 8 mm), lens
+  distortion ~1 mm, both corrected ≤ 0.16 mm; Otsu over the board biased object size by ~1 px.
+- **Unresolved:** CI blocked by GitHub billing lock (KI-004), workflow disabled. No real camera
+  calibrated (KI-013).
+- **Latest tests:** pytest 168 passed; ruff clean; pre-commit and pip-audit: see PROGRESS
+- **Exact next action:** Phase 07 — Template Matching (part of the approved run)
+- **Approval required:** no for Phases 07–09; yes before Phase 10

@@ -124,3 +124,24 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   supersampling (integer geometry only, truth ambiguous by ±0.5 px).
 - **Consequences:** documented error levels (see `docs/algorithms/measurement.md`); all values
   in pixels until Phase 06 adds a scale.
+
+## ADR-010 — Calibration on ray-traced synthetic views
+
+- **Date:** 2026-12-14 · **Status:** Accepted
+- **Context:** Phase 06 needs calibration with measurable error but no camera is available, and
+  public chessboard image sets have no ground-truth intrinsics.
+- **Decision:**
+  - Render views in `visionqc.synthetic` by tracing supersampled rays through OpenCV's own
+    distortion model (`undistortPoints` to convergence) onto an analytic plane; truth is
+    `projectPoints` of the same camera. Rays are computed once per camera (the slow part).
+  - Corners: `findChessboardCornersSB` with the accuracy flag (lower mean error than classic +
+    `cornerSubPix`, measured); order normalised so corner 0 touches the black outer square when
+    `columns + rows` is odd, so rectification never flips the board.
+  - `calibrate` fixes k3 = 0 by default (free k3 traded off with k2 in the test setup);
+    `flags` stays open for wide-angle lenses.
+  - Calibration stored as validated JSON (no pickle, NumPy `.npz` or OpenCV YAML).
+  - Millimetres via undistortion + plane homography (`perspective_warp`) at a chosen px/mm.
+- **Alternatives:** warping a texture with `initUndistortRectifyMap` (map goes the wrong way for
+  rendering, needs inversion anyway); public sample images (no truth, licence checks); `cv2.FileStorage`
+  YAML (harder to validate).
+- **Consequences:** errors are exact against truth but optimistic for real lenses (KI-013).

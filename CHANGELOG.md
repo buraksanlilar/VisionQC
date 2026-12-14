@@ -8,6 +8,11 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.calibration`: chessboard corner detection with unique corner order, camera
+  calibration (k3 fixed by default), undistortion of images and points, homography-based
+  perspective correction, pixel scale from a board, JSON calibration files;
+  `visionqc.synthetic` ray-traced distorted camera views with exact ground truth; calibration
+  error analysis and millimetre-measurement demo, tests (Phase 06).
 - `visionqc.measurement`: area, perimeter, length/width, aspect ratio, circularity, convex hull,
   solidity, orientation, centre, rule-based shape classification, centre distances and annotated
   measurement images; `visionqc.synthetic` supersampled shapes with analytic ground truth;
