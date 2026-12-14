@@ -20,3 +20,5 @@
 | KI-016 | Medium | Limitation | Template matching has no rotation/scale search: score falls below 0.95 beyond about ±4° or ±5 % scale. A component turned 180° still scores 0.951 and pin-less dark blocks 0.923, so the threshold margin is < 0.05. | T-0703 |
 | KI-017 | Low | Limitation | Parabola sub-pixel refinement of template matches has a ~0.1 px bias (synthetic, noise-free). | T-0702 |
 | KI-018 | Low | Limitation | Registration is a single homography (planar scenes): tall parts, parallax and lens distortion are not modelled. ORB corner errors 1–4 px; SIFT coarse (2–10 px) in 4/8 trials at 0.5x scale. Evaluated on synthetic boards only. | T-0803 |
+| KI-019 | Medium | Limitation | Golden-sample `tolerance` method (default) misses changes on features ≤ ~3 px wide: trace opens 9/20 at threshold 20 (absdiff at 25: 16/20). absdiff/SSIM thresholds rely on `min_area` to suppress isolated pixels (defect-free max 32 / 93). | T-0903 |
+| KI-020 | Medium | Untested | Golden-sample inspection evaluated on synthetic boards, defects and captures only; global gain/offset normalisation, single homography (no flex/parallax). | T-0903 |

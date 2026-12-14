@@ -1,8 +1,8 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** Phase 09 next — maintainer approved running Phases 06–09 back to back
-  (2026-12-14), one commit per phase, stopping before Phase 10
+- **Current phase:** none active — Phases 06–09 completed in the approved run (2026-12-14);
+  Phase 10 (PCB Defect Detection) is done together with the maintainer and needs explicit go-ahead
 - **Current step:** —
 - **Last updated:** 2026-12-14
 
@@ -17,6 +17,7 @@
 - Phase 06 — Camera Geometry and Calibration (approved in advance 2026-12-14; synthetic views only, KI-013)
 - Phase 07 — Template Matching (approved in advance 2026-12-14; fixed pose only, KI-016)
 - Phase 08 — Feature Matching and Image Registration (approved in advance 2026-12-14; planar, synthetic, KI-018)
+- Phase 09 — Golden Sample Inspection (approved in advance 2026-12-14; synthetic, thin-feature misses KI-019)
 
 ## Completed tasks (Phase 00)
 
@@ -44,10 +45,11 @@ Run locally on 2026-12-14, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 | Check | Result |
 |-------|--------|
-| `pytest` | 198 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic + 22 calibration + 18 matching + 12 registration) |
-| `ruff check .` / `ruff format --check .` | All checks passed; 48 files formatted |
+| `pytest` | 220 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic + 22 calibration + 18 matching + 12 registration + 22 golden) |
+| `ruff check .` / `ruff format --check .` | All checks passed; 52 files formatted |
 | `pre-commit run --all-files` | All 10 hooks passed (incl. Gitleaks) |
 | `pip-audit --skip-editable` | No known vulnerabilities found |
+| `python examples/golden_sample_demo.py` | 20 boards × 6 defect kinds: tolerance at 20 → recall 0.908 (opens 9/20, all others 20/20), 0 false regions, 0 of 20 defect-free boards flagged; IoU ≥ 0.94 for component defects ([algorithms/golden_sample.md](algorithms/golden_sample.md)) |
 | `python examples/registration_demo.py` | 30 random homographies: SIFT 30/30 accurate (median 0.203 px, max 0.513), ORB 24 accurate / 6 coarse (max 4.4 px) ([algorithms/registration.md](algorithms/registration.md)) |
 | `python examples/template_matching_demo.py` | Threshold 0.95: precision 1.000, recall 1.000 (180 components, 30 boards), location error ≤ 0.18 px; score < 0.95 beyond ±4° / ±5 % scale; 180° turn scores 0.951 ([algorithms/template_matching.md](algorithms/template_matching.md)) |
 | `python examples/calibration_demo.py` | RMS 0.031 px (15 views); fx −0.06 %, cx −0.50 px; holdout residual ≤ 0.08 px; mm errors ≤ 0.16 mm after undistort + rectify ([algorithms/calibration.md](algorithms/calibration.md)) |
@@ -58,4 +60,5 @@ Run locally on 2026-12-14, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 ## Next recommended action
 
-Phase 09 (Golden Sample Inspection), the last phase of the approved Phase 06–09 run.
+Wait for the maintainer: Phase 10 (PCB Defect Detection) starts with dataset selection and
+licence verification (DeepPCB, VisA) and is done together. Do not start it unprompted.

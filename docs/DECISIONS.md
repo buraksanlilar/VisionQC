@@ -179,3 +179,23 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   an accuracy need is measured).
 - **Consequences:** ≤ 1 px corner error in all measured non-extreme cases at ~55 ms per pair
   (indicative); planar scenes only (KI-018).
+
+## ADR-013 — Golden-sample comparison with a tolerance band by default
+
+- **Date:** 2026-12-14 · **Status:** Accepted
+- **Context:** after registration (≤ ~0.5 px error) the residual misalignment, exposure change
+  and noise must not be reported as defects, while small real defects must be.
+- **Decision:**
+  - `inspect` = align (SIFT) → valid area (coverage, ROIs, border margin) → global gain/offset
+    normalisation → difference map → threshold + closing + `min_area` → regions.
+  - Three difference methods measured side by side; default `tolerance` (distance outside the
+    golden sample's 3x3 min/max), threshold 20: lowest response on defect-free captures
+    (≤ 11 vs 32 absdiff, 93 SSIM), so the threshold has a pixel-level margin.
+  - Golden samples stored as PNG + JSON metadata; inspection settings as a JSON object of
+    `inspect` arguments (`examples/golden.json`), unknown keys rejected.
+  - Synthetic defects with exact truth masks (`synthetic.add_defects`).
+- **Alternatives:** absdiff (finds more thin-trace opens, but its margin relies on
+  `min_area`); SSIM (most sensitive to faint changes, highest noise response); per-pixel
+  variation models trained on several good samples (needs a set of golden images; later).
+- **Consequences:** robust against sub-pixel misalignment, blind to changes narrower than the
+  band on thin features (KI-019). Threshold and method stay configurable per product.

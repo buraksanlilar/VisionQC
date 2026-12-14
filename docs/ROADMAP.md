@@ -16,7 +16,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 06 | Camera Geometry and Calibration | COMPLETED |
 | 07 | Template Matching | COMPLETED |
 | 08 | Feature Matching and Image Registration | COMPLETED |
-| 09 | Golden Sample Inspection | NOT_STARTED |
+| 09 | Golden Sample Inspection | COMPLETED |
 | 10 | PCB Defect Detection | NOT_STARTED |
 | 11 | Industrial Dataset Integration | NOT_STARTED |
 | 12 | Quality Decision Engine | NOT_STARTED |
@@ -156,13 +156,19 @@ pixel-to-mm with known reference, error analysis.
 - [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
 **Deliverable:** image alignment module (`visionqc.registration`, `examples/registration_demo.py`).
 
-## Phase 09 — Golden Sample Inspection · `NOT_STARTED`
+## Phase 09 — Golden Sample Inspection · `COMPLETED`
 
 **Objectives:** compare products against a known-good reference.
 **Tasks:** golden sample registration/storage, alignment, absdiff, ROI, SSIM, difference maps,
 defect region extraction, configurable thresholds.
-**Acceptance criteria:** synthetic defects detected and localized; threshold behavior documented.
-**Deliverable:** golden-sample comparison with defect highlighting.
+**Acceptance criteria**
+
+- [x] Synthetic defects detected and localized (6 kinds × 20 boards; tolerance at 20: recall
+  0.908, 0 false regions, opens 9/20; [algorithms/golden_sample.md](algorithms/golden_sample.md))
+- [x] Threshold behavior documented (sweeps for absdiff, tolerance, SSIM incl. defect-free boards)
+- [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
+**Deliverable:** golden-sample comparison with defect highlighting (`visionqc.golden`,
+`examples/golden_sample_demo.py`, `examples/golden.json`).
 
 ## Phase 10 — PCB Defect Detection · `NOT_STARTED`
 

@@ -8,6 +8,10 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.golden`: golden-sample storage with ROIs, alignment, intensity normalisation,
+  absdiff / tolerance-band / SSIM difference maps, defect region extraction, JSON-configured
+  inspection and heat-map annotation; `visionqc.synthetic` defect generator (missing, rotated,
+  shifted, particle, scratch, open) with truth masks; threshold-sweep demo, tests (Phase 09).
 - `visionqc.registration`: ORB/SIFT features, ratio-test matching, RANSAC homography and
   image alignment (SIFT default) with a corner-error metric; `visionqc.synthetic` random
   PCB-like board layouts and rendering; ORB vs SIFT comparison demo, tests (Phase 08).

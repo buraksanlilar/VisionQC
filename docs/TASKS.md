@@ -73,4 +73,8 @@ None.
 | T-0802 | 08 | `registration.py`: `detect_features`, `match_features`, `estimate_homography`, `align`, `corner_error` | Done |
 | T-0803 | 08 | `examples/registration_demo.py` ORB vs SIFT + sweeps, `docs/algorithms/registration.md` | SIFT 30/30 accurate, median 0.20 px |
 | T-0804 | 08 | Tests + docs | 198 passed, ruff clean |
+| T-0901 | 09 | `synthetic.add_defects` (6 defect kinds, truth masks, visible placement) | Done |
+| T-0902 | 09 | `golden.py`: storage, ROI, normalisation, SSIM, difference maps, `extract_defects`, `inspect`, `load_config`, `annotate_defects` | Done |
+| T-0903 | 09 | `examples/golden_sample_demo.py` + `golden.json`, threshold sweep, `docs/algorithms/golden_sample.md` | tolerance 20: recall 0.908, 0 false regions |
+| T-0904 | 09 | Tests + docs | 220 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

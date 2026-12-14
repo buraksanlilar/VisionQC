@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 08)
+## Current architecture (Phase 09)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -31,7 +31,8 @@
   `camera_rays` + `render_plane` render an analytic plane (`chessboard_plane`) through a
   distorted pinhole camera for calibration ground truth (ADR-010); anti-aliased coverage
   functions and `draw_component` (IC-like part) for matching ground truth (ADR-011);
-  `random_board` / `render_board` build editable PCB-like layouts (ADR-012).
+  `random_board` / `render_board` build editable PCB-like layouts (ADR-012);
+  `add_defects` renders defects with ground-truth masks (ADR-013).
 - `src/visionqc/calibration.py` — `Calibration` frozen dataclass (camera matrix, distortion,
   size, RMS, per-view errors, used views); `board_points`, `find_corners` (SB detector, unique
   corner order), `calibrate`, `undistort`, `undistort_points`, `perspective_warp` (homography),
@@ -42,10 +43,15 @@
 - `src/visionqc/registration.py` — `detect_features` (ORB/SIFT), `match_features` (2-NN +
   ratio test), `estimate_homography` (RANSAC), `align` → `Registration` (homography, warped
   image, counts; SIFT default), `corner_error` for evaluation.
+- `src/visionqc/golden.py` — `save_golden` / `load_golden` (PNG + JSON), `roi_mask`,
+  `normalize_intensity`, `ssim_map`, `difference_map` (absdiff / tolerance / ssim),
+  `extract_defects` → `Defect`, `inspect` → `InspectionResult` (align → mask → normalise →
+  difference → regions), `load_config` (JSON `inspect` arguments), `annotate_defects`.
 - `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
   `examples/segmentation_demo.py` (+ `segmentation.json`), `examples/detection_demo.py`
   (+ `detection.json`), `examples/measurement_demo.py`, `examples/calibration_demo.py`,
-  `examples/template_matching_demo.py`, `examples/registration_demo.py` —
+  `examples/template_matching_demo.py`, `examples/registration_demo.py`,
+  `examples/golden_sample_demo.py` (+ `golden.json`) —
   runnable demos on synthetic data.
 
 ```
