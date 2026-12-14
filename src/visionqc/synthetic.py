@@ -4,9 +4,13 @@ Coordinates follow OpenCV's pixel-index convention: pixel ``(i, j)`` is centred 
 and covers ``[j - 0.5, j + 0.5) x [i - 0.5, i + 0.5)``. Shapes are continuous (sub-pixel
 centres, any rotation); a pixel becomes foreground when at least half of it is covered,
 estimated by drawing at ``supersample`` times the resolution and averaging.
+
+``camera_rays`` + ``render_plane`` render a textured plane (e.g. ``chessboard_plane``) through
+a pinhole camera with OpenCV lens distortion, so calibration has exact ground truth
+(``cv2.projectPoints`` of the same camera gives the true image positions).
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 import cv2
 import numpy as np
@@ -72,6 +76,90 @@ def rectangle_points(
     v = np.array([np.sin(a), np.cos(a)]) * width / 2
     c = np.asarray(center, dtype=np.float64)
     return np.array([c - u - v, c + u - v, c + u + v, c - u + v])
+
+
+def chessboard_plane(
+    pattern: tuple[int, int], square: float, margin: float | None = None
+) -> Callable[[np.ndarray, np.ndarray], np.ndarray]:
+    """Intensity function ``f(X, Y)`` of a chessboard on a plane (units of ``square``, e.g. mm).
+
+    ``pattern`` is the number of inner corners ``(columns, rows)`` as used by OpenCV; inner
+    corner ``(c, r)`` lies at ``(X, Y) = (c * square, r * square)``, matching
+    ``calibration.board_points``. The board has ``columns + 1`` x ``rows + 1`` squares, the
+    top-left one black, inside a white ``margin`` (default one square). Outside the margin the
+    plane is mid-gray.
+    """
+    cols, rows = pattern
+    if cols < 2 or rows < 2 or square <= 0:
+        raise ValueError("pattern needs >= 2 inner corners per side and square must be > 0")
+    margin = square if margin is None else margin
+
+    def f(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        i, j = np.floor(x / square), np.floor(y / square)
+        on_board = (i >= -1) & (i < cols) & (j >= -1) & (j < rows)
+        inside = (x >= -square - margin) & (x < cols * square + margin)
+        inside &= (y >= -square - margin) & (y < rows * square + margin)
+        out = np.where(inside, 255.0, 128.0)
+        return np.where(on_board & ((i + j) % 2 == 0), 0.0, out)
+
+    return f
+
+
+def camera_rays(
+    camera_matrix: np.ndarray,
+    dist_coeffs: np.ndarray,
+    size: tuple[int, int],
+    supersample: int = 4,
+) -> np.ndarray:
+    """Normalized ray directions ``(x, y, 1)`` of a distorted pinhole camera, shape
+    ``(H*s, W*s, 3)`` for ``s = supersample`` sub-pixel samples per pixel side.
+
+    Each sample point is undistorted with ``cv2.undistortPoints`` iterated to convergence
+    (OpenCV's model, the inverse of ``cv2.projectPoints``). Compute once per camera and reuse
+    for every view: this is the slow part of rendering.
+    """
+    _check_size(size, supersample)
+    h, w = size
+    s = supersample
+    ys, xs = np.mgrid[0 : h * s, 0 : w * s].astype(np.float64)
+    pts = np.stack([(xs + 0.5) / s - 0.5, (ys + 0.5) / s - 0.5], axis=-1).reshape(-1, 1, 2)
+    criteria = (cv2.TERM_CRITERIA_COUNT | cv2.TERM_CRITERIA_EPS, 50, 1e-9)
+    k = np.asarray(camera_matrix, np.float64)
+    d = np.asarray(dist_coeffs, np.float64)
+    norm = cv2.undistortPoints(pts, k, d, criteria=criteria).reshape(h * s, w * s, 2)
+    return np.concatenate([norm, np.ones((h * s, w * s, 1))], axis=2)
+
+
+def render_plane(
+    intensity: Callable[[np.ndarray, np.ndarray], np.ndarray],
+    rays: np.ndarray,
+    rvec: np.ndarray,
+    tvec: np.ndarray,
+    supersample: int = 4,
+) -> np.ndarray:
+    """Gray image (uint8) of the plane ``Z = 0`` seen along ``rays`` (from ``camera_rays``).
+
+    ``intensity(X, Y)`` gives plane intensities (0..255) at plane coordinates; ``rvec``/``tvec``
+    map plane to camera coordinates as in ``cv2.projectPoints``. Each output pixel averages its
+    ``supersample**2`` rays (must match ``camera_rays``). Rays that miss the plane in front of
+    the camera get intensity 0.
+    """
+    hs, ws, _ = rays.shape
+    s = supersample
+    if hs % s or ws % s:
+        raise ValueError("rays shape does not match supersample")
+    r = cv2.Rodrigues(np.asarray(rvec, np.float64))[0]
+    t = np.asarray(tvec, np.float64).reshape(3)
+    d = rays.reshape(-1, 3) @ r  # rows: R^T ray, the ray direction in plane coordinates
+    o = -(r.T @ t)  # camera centre in plane coordinates
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lam = -o[2] / d[:, 2]  # intersection with Z = 0
+    hit = np.isfinite(lam) & (lam > 0)
+    lam = np.where(hit, lam, 0.0)
+    plane = o + lam[:, None] * d
+    values = np.where(hit, intensity(plane[:, 0], plane[:, 1]), 0.0)
+    image = values.reshape(hs // s, s, ws // s, s).mean(axis=(1, 3))
+    return np.clip(np.rint(image), 0, 255).astype(np.uint8)
 
 
 def ellipse_points(
