@@ -32,6 +32,7 @@ __pycache__/
 *.sqlite3
 logs/
 outputs/
+results/
 reports/local/
 
 # Datasets and model weights (only their README files are tracked)

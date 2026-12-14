@@ -1,0 +1,10 @@
+{
+  "align": true,
+  "max_shift": 20.0,
+  "open_ksize": 3,
+  "min_area": 10,
+  "min_thickness": 4,
+  "pad": 10,
+  "margin": 4,
+  "window": 12
+}
