@@ -8,6 +8,12 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.pcb`: bare-PCB defect detection on DeepPCB pairs: validated split/annotation
+  readers, XOR-checked phase-correlation alignment, ±1 px tolerance-band difference,
+  thickness-filtered regions, rule-based topology classification (open, short, mousebite,
+  spur, spurious copper, pin-hole) with reasons, class-based severity, DeepPCB-style matching
+  and metrics; trainval sweep / test evaluation demo, synthetic tests; DeepPCB recorded in
+  DATASETS.md, first entry in BENCHMARKS.md (Phase 10).
 - `visionqc.golden`: golden-sample storage with ROIs, alignment, intensity normalisation,
   absdiff / tolerance-band / SSIM difference maps, defect region extraction, JSON-configured
   inspection and heat-map annotation; `visionqc.synthetic` defect generator (missing, rotated,

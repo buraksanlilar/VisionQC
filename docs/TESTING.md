@@ -21,7 +21,8 @@ pip-audit --skip-editable    # dependency vulnerabilities
   missing files, extreme parameter values.
 - **Integration tests** — a pipeline run from input to decision on synthetic products (from Phase 12).
 - **Regression tests** — every fixed bug gets a test that reproduces it.
-- **Dataset evaluation** — real-dataset metrics are benchmarks, not unit tests; they live in
+- **Dataset evaluation** (Phase 10: `examples/pcb_demo.py` on DeepPCB; `tests/test_pcb.py`
+  uses synthetic binary boards and needs no dataset) — real-dataset metrics are benchmarks, not unit tests; they live in
   `benchmarks/` and are recorded in [BENCHMARKS.md](BENCHMARKS.md). Unit tests must not require
   downloaded datasets.
 - Randomness is seeded.

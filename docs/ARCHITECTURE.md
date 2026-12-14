@@ -1,6 +1,6 @@
 # Architecture
 
-## Current architecture (Phase 09)
+## Current architecture (Phase 10)
 
 - `src/visionqc/acquisition.py` — functions only:
   `load_image` (size check → `cv2.imdecode`, clear errors), `iter_images` (sorted folder,
@@ -47,12 +47,19 @@
   `normalize_intensity`, `ssim_map`, `difference_map` (absdiff / tolerance / ssim),
   `extract_defects` → `Defect`, `inspect` → `InspectionResult` (align → mask → normalise →
   difference → regions), `load_config` (JSON `inspect` arguments), `annotate_defects`.
+- `src/visionqc/pcb.py` — bare-PCB template comparison for binarised pairs (ADR-014):
+  `load_split` / `read_annotations` (DeepPCB layout, path and value validation),
+  `align_translation` (windowed phase correlation, XOR-checked), `classify` (topology change
+  → class + reason), `inspect_pair` → `PcbResult` with `PcbDefect`s (box, class, severity,
+  area, polarity, reason), `box_iou` / `match` / `evaluate` (DeepPCB matching rule).
+  Independent of `golden` (binary data, translation only).
 - `examples/acquisition_demo.py`, `examples/preprocessing_demo.py` (+ `preprocessing.json`),
   `examples/segmentation_demo.py` (+ `segmentation.json`), `examples/detection_demo.py`
   (+ `detection.json`), `examples/measurement_demo.py`, `examples/calibration_demo.py`,
   `examples/template_matching_demo.py`, `examples/registration_demo.py`,
   `examples/golden_sample_demo.py` (+ `golden.json`) —
-  runnable demos on synthetic data.
+  runnable demos on synthetic data; `examples/pcb_demo.py` (+ `pcb.json`) on DeepPCB
+  (local, git-ignored `datasets/`).
 
 ```
 VisionQC/

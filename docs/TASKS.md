@@ -77,4 +77,8 @@ None.
 | T-0902 | 09 | `golden.py`: storage, ROI, normalisation, SSIM, difference maps, `extract_defects`, `inspect`, `load_config`, `annotate_defects` | Done |
 | T-0903 | 09 | `examples/golden_sample_demo.py` + `golden.json`, threshold sweep, `docs/algorithms/golden_sample.md` | tolerance 20: recall 0.908, 0 false regions |
 | T-0904 | 09 | Tests + docs | 220 passed, ruff clean |
+| T-1001 | 10 | Verify DeepPCB / VisA terms and format, clone DeepPCB locally, record in DATASETS.md | DeepPCB research use only, commit `08e98c4` |
+| T-1002 | 10 | `pcb.py`: split/annotation readers, translation alignment, tolerance-band difference, regions, topology classification, severity, DeepPCB matching + metrics | Done |
+| T-1003 | 10 | `examples/pcb_demo.py` + `pcb.json`, trainval sweep, test evaluation, `docs/algorithms/pcb_inspection.md`, B-001 | test det F1 0.891, cls F1 0.844 |
+| T-1004 | 10 | Tests (synthetic binary boards, no dataset needed) + docs | 244 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

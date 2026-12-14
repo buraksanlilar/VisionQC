@@ -199,3 +199,31 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   variation models trained on several good samples (needs a set of golden images; later).
 - **Consequences:** robust against sub-pixel misalignment, blind to changes narrower than the
   band on thin features (KI-019). Threshold and method stay configurable per product.
+
+## ADR-014 — DeepPCB with translation alignment, tolerance band and topology rules
+
+- **Date:** 2026-12-14 · **Status:** Accepted
+- **Context:** Phase 10 needs real PCB images with ground truth. DeepPCB provides defect-free
+  templates, boxes and six classes, which fits the golden-sample approach. It is binarised,
+  roughly pre-aligned, and its boxes are padded about 10 px. VisA has no templates, and its
+  PCB subsets appear to be assembled boards.
+- **Decision:**
+  - DeepPCB (research use only, not redistributed) for Phase 10; parameters tuned on
+    `trainval`, reported once on `test`.
+  - New module `visionqc.pcb`. The Phase 09 `golden.inspect` (grey levels, SIFT homography,
+    intensity normalisation) is not reused, because the images are binary and only
+    translated.
+  - Alignment: Hanning-windowed phase correlation, kept only if it reduces the copper XOR.
+  - Difference: ±1 px tolerance band on copper masks. Regions must contain a 4x4 square.
+  - Classification: rule-based topology change (component counts) per polarity, with a
+    `reason` string. Severity: class table.
+  - Detection boxes padded by 10 px to follow the dataset's annotation convention.
+    Evaluation reimplements the dataset script's greedy IoU > 0.33 rule.
+- **Alternatives:** SIFT homography (155/1000 trainval pairs under 10 inliers, ~10x slower);
+  unchecked phase correlation (rare catastrophic shifts); grey-level `golden.inspect`
+  (redundant on binary data); a learned detector (not needed at 0.89 F1 with classical CV;
+  would need the training split and confidences for mAP).
+- **Consequences:** test F1 0.891 for detection and 0.844 class-aware. The method is tied to
+  binarised, translation-only pairs. Real acquisitions would need the Phase 08/09 path
+  (homography, grey-level difference) first. Thin-defect misses and open/mousebite confusion
+  remain (KI-021, KI-022).

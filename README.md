@@ -5,13 +5,14 @@ detection, geometric analysis, and quality control — built step by step as a p
 
 The engine is product-agnostic: which stages run for a product is meant to be selected by an
 inspection profile (configuration), so the same engine can serve different product types.
-PCB inspection (Phase 10) is planned as the first real-dataset application, not the only target.
+PCB inspection (Phase 10) is the first real-dataset application, not the only target.
 
-> **Status: early development (Phases 00–09 completed).**
+> **Status: early development (Phases 00–10 completed).**
 > Image acquisition, preprocessing, segmentation, object detection/counting, geometric
 > measurement, camera calibration, template matching, image registration and golden-sample
-> defect detection are implemented and evaluated on synthetic data only. No real-dataset
-> results exist yet; everything under "Planned" below is a goal, not a capability.
+> defect detection are implemented and evaluated on synthetic data. Bare-PCB defect
+> detection is evaluated on the public DeepPCB dataset. Everything under "Planned" below is
+> a goal, not a capability.
 
 ## Implemented
 
@@ -42,6 +43,12 @@ PCB inspection (Phase 10) is planned as the first real-dataset application, not 
   (alignment, normalisation, absdiff / tolerance band / SSIM, defect regions, JSON config);
   threshold sweeps on synthetic defects in
   [docs/algorithms/golden_sample.md](docs/algorithms/golden_sample.md).
+- **PCB defect detection** (`visionqc.pcb`): bare-board template comparison on DeepPCB
+  (translation alignment, ±1 px tolerance band, rule-based topology classification of the
+  six DeepPCB classes, severity, dataset-style evaluation). On the test split: detection F1
+  0.891, class-aware F1 0.844, in
+  [docs/algorithms/pcb_inspection.md](docs/algorithms/pcb_inspection.md). The dataset is
+  research-use only and is not included; see [docs/DATASETS.md](docs/DATASETS.md).
 - Demos on synthetic data: `examples/acquisition_demo.py`, `examples/preprocessing_demo.py`,
   `examples/segmentation_demo.py`, `examples/detection_demo.py`, `examples/measurement_demo.py`,
   `examples/calibration_demo.py`, `examples/template_matching_demo.py`,
@@ -89,6 +96,7 @@ python examples/calibration_demo.py --out results     # calibration errors + mm 
 python examples/template_matching_demo.py --out results  # detection P/R + sensitivity
 python examples/registration_demo.py --out results    # ORB vs SIFT alignment errors
 python examples/golden_sample_demo.py --out results   # defect detection threshold sweep
+python examples/pcb_demo.py --out results             # DeepPCB test split (dataset cloned first)
 ```
 
 A pipeline is a JSON list of steps, e.g. `examples/preprocessing.json` or, from image to mask,
@@ -115,12 +123,14 @@ the GUI so it can be tested and reused on its own.
 
 ## Benchmarks
 
-None yet. Only measured results will be published, in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Only measured results are published, in [docs/BENCHMARKS.md](docs/BENCHMARKS.md) (currently:
+DeepPCB test-split accuracy and time per pair).
 
 ## Known limitations
 
-Everything up to golden-sample inspection exists, but all results come from synthetic images:
-no real camera, board or dataset has been used yet. The default golden-sample method misses
+Results up to golden-sample inspection come from synthetic images. The only real data is
+DeepPCB: binarised, pre-aligned bare-board image pairs, so these results do not cover raw
+camera images or assembled boards. No real camera has been used. The default golden-sample method misses
 small changes on thin features such as trace opens; touching objects are counted as one.
 Camera input is untested and CI is disabled. See [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 

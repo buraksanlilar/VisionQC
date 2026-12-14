@@ -170,14 +170,20 @@ defect region extraction, configurable thresholds.
 **Deliverable:** golden-sample comparison with defect highlighting (`visionqc.golden`,
 `examples/golden_sample_demo.py`, `examples/golden.json`).
 
-## Phase 10 — PCB Defect Detection · `NOT_STARTED`
+## Phase 10 — PCB Defect Detection · `COMPLETED`
 
 **Objectives:** PCB inspection on real dataset images.
 **Prerequisites:** dataset license/format verified (DeepPCB, VisA) and recorded in [DATASETS.md](DATASETS.md).
 **Tasks:** alignment, reference comparison, localization, classification where supported,
 boxes, rule-based severity. Bare-PCB data is not used to claim assembled-component inspection.
-**Acceptance criteria:** results measured against dataset ground truth.
-**Deliverable:** PCB inspection demo.
+**Acceptance criteria**
+
+- [x] Dataset licence/format verified and recorded (DeepPCB research-use only; VisA terms noted)
+- [x] Results measured against dataset ground truth (DeepPCB test, 500 pairs: detection F1
+  0.891, class-aware F1 0.844; parameters from trainval only;
+  [algorithms/pcb_inspection.md](algorithms/pcb_inspection.md))
+- [x] Maintainer approval (2026-12-14)
+**Deliverable:** PCB inspection demo (`visionqc.pcb`, `examples/pcb_demo.py`, `examples/pcb.json`).
 
 ## Phase 11 — Industrial Dataset Integration · `NOT_STARTED`
 

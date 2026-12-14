@@ -1,8 +1,8 @@
 # Progress
 
 - **Current version:** 0.0.1 (unreleased)
-- **Current phase:** none active — Phases 06–09 completed in the approved run (2026-12-14);
-  Phase 10 (PCB Defect Detection) is done together with the maintainer and needs explicit go-ahead
+- **Current phase:** none active — Phase 10 completed (approved 2026-12-14);
+  Phase 11 (Industrial Dataset Integration) needs explicit go-ahead
 - **Current step:** —
 - **Last updated:** 2026-12-14
 
@@ -18,6 +18,8 @@
 - Phase 07 — Template Matching (approved in advance 2026-12-14; fixed pose only, KI-016)
 - Phase 08 — Feature Matching and Image Registration (approved in advance 2026-12-14; planar, synthetic, KI-018)
 - Phase 09 — Golden Sample Inspection (approved in advance 2026-12-14; synthetic, thin-feature misses KI-019)
+- Phase 10 — PCB Defect Detection (approved 2026-12-14; DeepPCB test detection F1 0.891 /
+  class-aware F1 0.844; thin-defect misses KI-021, single binarised dataset KI-023)
 
 ## Completed tasks (Phase 00)
 
@@ -45,10 +47,12 @@ Run locally on 2026-12-14, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 | Check | Result |
 |-------|--------|
-| `pytest` | 220 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic + 22 calibration + 18 matching + 12 registration + 22 golden) |
-| `ruff check .` / `ruff format --check .` | All checks passed; 52 files formatted |
+| `pytest` | 244 passed (16 acquisition/package + 48 preprocessing + 29 segmentation + 28 detection + 25 measurement/synthetic + 22 calibration + 18 matching + 12 registration + 22 golden + 24 pcb) |
+| `ruff check .` / `ruff format --check .` | All checks passed; 55 files formatted |
 | `pre-commit run --all-files` | All 10 hooks passed (incl. Gitleaks) |
 | `pip-audit --skip-editable` | No known vulnerabilities found |
+| `python examples/pcb_demo.py` (DeepPCB test, 500 pairs) | Detection P 0.910 / R 0.873 / F1 0.891; class-aware P 0.862 / R 0.826 / F1 0.844; class accuracy on matches 0.947; ~26–31 ms per pair ([algorithms/pcb_inspection.md](algorithms/pcb_inspection.md), B-001) |
+| `python examples/pcb_demo.py --split trainval --sweep` | Chosen setting (thickness 4, area 10, aligned): det F1 0.915, cls F1 0.878 on trainval |
 | `python examples/golden_sample_demo.py` | 20 boards × 6 defect kinds: tolerance at 20 → recall 0.908 (opens 9/20, all others 20/20), 0 false regions, 0 of 20 defect-free boards flagged; IoU ≥ 0.94 for component defects ([algorithms/golden_sample.md](algorithms/golden_sample.md)) |
 | `python examples/registration_demo.py` | 30 random homographies: SIFT 30/30 accurate (median 0.203 px, max 0.513), ORB 24 accurate / 6 coarse (max 4.4 px) ([algorithms/registration.md](algorithms/registration.md)) |
 | `python examples/template_matching_demo.py` | Threshold 0.95: precision 1.000, recall 1.000 (180 components, 30 boards), location error ≤ 0.18 px; score < 0.95 beyond ±4° / ±5 % scale; 180° turn scores 0.951 ([algorithms/template_matching.md](algorithms/template_matching.md)) |
@@ -60,5 +64,5 @@ Run locally on 2026-12-14, Windows 11, Python 3.12.10, OpenCV 5.1.0, NumPy 2.5.5
 
 ## Next recommended action
 
-Wait for the maintainer: Phase 10 (PCB Defect Detection) starts with dataset selection and
-licence verification (DeepPCB, VisA) and is done together. Do not start it unprompted.
+Wait for the maintainer to start Phase 11 (Industrial Dataset Integration). Do not start it
+unprompted.
