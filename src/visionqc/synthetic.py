@@ -30,30 +30,40 @@ def _to_hires(points: np.ndarray, s: int) -> np.ndarray:
     return np.rint(((points + 0.5) * s - 0.5) * (1 << _SHIFT)).astype(np.int32)
 
 
-def _downsample(hires: np.ndarray, size: tuple[int, int]) -> np.ndarray:
+def _coverage(hires: np.ndarray, size: tuple[int, int]) -> np.ndarray:
     h, w = size
     s = hires.shape[0] // h
-    coverage = hires.reshape(h, s, w, s).mean(axis=(1, 3))
-    return np.where(coverage >= 127.5, 255, 0).astype(np.uint8)
+    return (hires.reshape(h, s, w, s).mean(axis=(1, 3)) / 255.0).astype(np.float32)
 
 
-def polygon_mask(
+def _binarize(coverage: np.ndarray) -> np.ndarray:
+    return np.where(coverage >= 0.5, 255, 0).astype(np.uint8)
+
+
+def polygon_coverage(
     size: tuple[int, int], points: Sequence[Sequence[float]], supersample: int = 8
 ) -> np.ndarray:
-    """Mask (0/255) of a filled polygon given by ``points`` [(x, y), ...]."""
+    """Fraction (float32, 0..1) of each pixel covered by the polygon ``points`` [(x, y), ...]."""
     _check_size(size, supersample)
     pts = np.asarray(points, dtype=np.float64)
     if pts.ndim != 2 or pts.shape[1] != 2 or len(pts) < 3:
         raise ValueError("points must be at least 3 (x, y) pairs")
     hires = np.zeros((size[0] * supersample, size[1] * supersample), np.uint8)
     cv2.fillPoly(hires, [_to_hires(pts, supersample)], 255, cv2.LINE_8, _SHIFT)
-    return _downsample(hires, size)
+    return _coverage(hires, size)
 
 
-def disc_mask(
+def polygon_mask(
+    size: tuple[int, int], points: Sequence[Sequence[float]], supersample: int = 8
+) -> np.ndarray:
+    """Mask (0/255) of a filled polygon given by ``points`` [(x, y), ...]."""
+    return _binarize(polygon_coverage(size, points, supersample))
+
+
+def disc_coverage(
     size: tuple[int, int], center: tuple[float, float], radius: float, supersample: int = 8
 ) -> np.ndarray:
-    """Mask of a filled disc; ``radius`` in pixels."""
+    """Fraction (float32, 0..1) of each pixel covered by a disc; ``radius`` in pixels."""
     _check_size(size, supersample)
     if radius <= 0:
         raise ValueError(f"radius must be > 0, got {radius!r}")
@@ -61,7 +71,14 @@ def disc_mask(
     c = _to_hires(np.asarray(center, dtype=np.float64), supersample)
     r = int(round(radius * supersample * (1 << _SHIFT)))
     cv2.circle(hires, (int(c[0]), int(c[1])), r, 255, -1, cv2.LINE_8, _SHIFT)
-    return _downsample(hires, size)
+    return _coverage(hires, size)
+
+
+def disc_mask(
+    size: tuple[int, int], center: tuple[float, float], radius: float, supersample: int = 8
+) -> np.ndarray:
+    """Mask of a filled disc; ``radius`` in pixels."""
+    return _binarize(disc_coverage(size, center, radius, supersample))
 
 
 def rectangle_points(
@@ -172,3 +189,77 @@ def ellipse_points(
     xs = center[0] + x * np.cos(rad) + y * np.sin(rad)
     ys = center[1] - x * np.sin(rad) + y * np.cos(rad)
     return np.stack([xs, ys], axis=1)
+
+
+# Component geometry in units of ``scale`` (pixels at scale 1), relative to the body centre,
+# x along the body length. Intensities: dark body, bright pins, mid-gray pin-1 marker.
+_BODY = (40.0, 24.0)
+_PIN = (4.0, 7.0)  # along length, sticking out of the long sides
+_PIN_X = (-13.5, -4.5, 4.5, 13.5)
+_MARKER = ((-13.0, -6.0), 3.0)
+COMPONENT_INTENSITY = {"body": 45, "pins": 215, "marker": 150}
+
+
+def component_extent(scale: float = 1.0) -> float:
+    """Radius (px) of a circle around the component centre that contains it at any angle."""
+    half_w = _BODY[1] / 2 + _PIN[1]
+    return float(np.hypot(_BODY[0] / 2, half_w) * scale)
+
+
+def draw_component(
+    image: np.ndarray,
+    center: tuple[float, float],
+    angle: float = 0.0,
+    scale: float = 1.0,
+    supersample: int = 8,
+) -> np.ndarray:
+    """Copy of gray ``image`` with a synthetic IC-like component painted at ``center``.
+
+    Body 40x24 px (at ``scale`` 1) with four pins on each long side and a pin-1 marker, so the
+    pattern is not symmetric under rotation. ``angle`` in degrees, counter-clockwise on screen.
+    Shapes are anti-aliased (pixel coverage from supersampling), so sub-pixel positions are
+    faithful; blur the result to imitate optics. Parts outside the image are clipped.
+    """
+    if image.ndim != 2 or image.dtype != np.uint8:
+        raise ValueError("image must be a gray uint8 array")
+    if scale <= 0:
+        raise ValueError(f"scale must be > 0, got {scale!r}")
+    out = image.copy()
+    r = int(np.ceil(component_extent(scale))) + 2
+    cx, cy = center
+    x0, y0 = int(np.floor(cx)) - r, int(np.floor(cy)) - r
+    size = (2 * r + 1, 2 * r + 1)
+    local = (cx - x0, cy - y0)
+    a = np.deg2rad(angle)
+    u = np.array([np.cos(a), -np.sin(a)])  # body length direction on screen
+    v = np.array([np.sin(a), np.cos(a)])
+
+    def at(px: float, py: float) -> tuple[float, float]:
+        p = np.array(local) + scale * (px * u + py * v)
+        return float(p[0]), float(p[1])
+
+    def rect(px: float, py: float, length: float, width: float) -> np.ndarray:
+        return polygon_coverage(
+            size, rectangle_points(at(px, py), length * scale, width * scale, angle), supersample
+        )
+
+    layers = []
+    for py in (-(_BODY[1] + _PIN[1]) / 2, (_BODY[1] + _PIN[1]) / 2):
+        for px in _PIN_X:
+            layers.append((rect(px, py, *_PIN), COMPONENT_INTENSITY["pins"]))
+    layers.append((rect(0.0, 0.0, *_BODY), COMPONENT_INTENSITY["body"]))
+    (mx, my), mr = _MARKER
+    marker = disc_coverage(size, at(mx, my), mr * scale, supersample)
+    layers.append((marker, COMPONENT_INTENSITY["marker"]))
+
+    # Paste the patch, clipped to the image.
+    h, w = image.shape
+    ys, xs = slice(max(y0, 0), min(y0 + size[0], h)), slice(max(x0, 0), min(x0 + size[1], w))
+    if ys.start >= ys.stop or xs.start >= xs.stop:
+        return out
+    region = out[ys, xs].astype(np.float32)
+    for coverage, value in layers:  # painter's order: pins, body over them, marker on top
+        c = coverage[ys.start - y0 : ys.stop - y0, xs.start - x0 : xs.stop - x0]
+        region = region * (1 - c) + value * c
+    out[ys, xs] = np.clip(np.rint(region), 0, 255).astype(np.uint8)
+    return out
