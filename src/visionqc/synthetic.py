@@ -263,3 +263,101 @@ def draw_component(
         region = region * (1 - c) + value * c
     out[ys, xs] = np.clip(np.rint(region), 0, 255).astype(np.uint8)
     return out
+
+
+BOARD_INTENSITY = {"background": 120, "trace": 165, "pad": 210, "via": 200, "label": 235}
+
+
+def random_board(
+    size: tuple[int, int], rng: np.random.Generator, components: int = 8
+) -> list[dict]:
+    """Random layout of a PCB-like board: traces, pads, vias, text labels and components.
+
+    Returns a list of elements (plain dicts, editable to create defects) for ``render_board``.
+    Components are placed without overlap; other elements may run underneath them.
+    """
+    _check_size(size, 1)
+    h, w = size
+    layout: list[dict] = []
+    for _ in range(12):  # traces: horizontal / vertical segments with one bend
+        x0, y0 = rng.uniform(0, w), rng.uniform(0, h)
+        x1, y1 = rng.uniform(0, w), rng.uniform(0, h)
+        layout.append(
+            {"type": "trace", "points": [(x0, y0), (x1, y0), (x1, y1)],
+             "width": int(rng.integers(2, 5))}
+        )  # fmt: skip
+    for _ in range(20):
+        center = (rng.uniform(10, w - 10), rng.uniform(10, h - 10))
+        size_ = (rng.uniform(8, 18), rng.uniform(5, 10))
+        angle = float(rng.choice([0.0, 90.0]))
+        layout.append({"type": "pad", "center": center, "size": size_, "angle": angle})
+    for _ in range(25):
+        center = (rng.uniform(5, w - 5), rng.uniform(5, h - 5))
+        layout.append({"type": "via", "center": center, "radius": rng.uniform(3, 5)})
+    letters = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789"
+    for _ in range(6):
+        text = "".join(rng.choice(list(letters), size=int(rng.integers(2, 5))))
+        origin = (int(rng.integers(5, w - 60)), int(rng.integers(15, h - 5)))
+        layout.append({"type": "label", "text": text, "origin": origin})
+    r = component_extent() + 4
+    placed: list[tuple[float, float]] = []
+    tries = 0
+    while len(placed) < components:
+        tries += 1
+        if tries > 10_000:
+            raise ValueError("board too small for the requested number of components")
+        c = (float(rng.uniform(r, w - r)), float(rng.uniform(r, h - r)))
+        if all(np.hypot(c[0] - p[0], c[1] - p[1]) > 2 * r for p in placed):
+            placed.append(c)
+            angle = float(rng.choice([0.0, 90.0, 180.0, 270.0]))
+            layout.append({"type": "component", "center": c, "angle": angle})
+    return layout
+
+
+def _blend_local(img: np.ndarray, pts: np.ndarray, value: float, disc: float = 0.0) -> np.ndarray:
+    """Blend ``value`` into ``img`` over a polygon ``pts`` (or a disc of radius ``disc``
+    centred at ``pts[0]``), rendering coverage only in the shape's bounding window."""
+    h, w = img.shape
+    reach = disc if disc > 0 else 0.0
+    x0 = max(int(np.floor(pts[:, 0].min() - reach)) - 1, 0)
+    y0 = max(int(np.floor(pts[:, 1].min() - reach)) - 1, 0)
+    x1 = min(int(np.ceil(pts[:, 0].max() + reach)) + 2, w)
+    y1 = min(int(np.ceil(pts[:, 1].max() + reach)) + 2, h)
+    if x0 >= x1 or y0 >= y1:
+        return img
+    size = (y1 - y0, x1 - x0)
+    local = pts - [x0, y0]
+    cov = disc_coverage(size, tuple(local[0]), disc) if disc > 0 else polygon_coverage(size, local)
+    win = img[y0:y1, x0:x1].astype(np.float32)
+    img[y0:y1, x0:x1] = np.rint(win * (1 - cov) + value * cov).astype(np.uint8)
+    return img
+
+
+def render_board(layout: Sequence[dict], size: tuple[int, int]) -> np.ndarray:
+    """Gray uint8 image of a ``random_board`` layout (elements drawn in list order, then
+    components on top)."""
+    _check_size(size, 1)
+    img = np.full(size, BOARD_INTENSITY["background"], np.uint8)
+    for e in layout:
+        kind = e["type"]
+        if kind == "trace":
+            pts = np.rint(np.asarray(e["points"]) * 16).astype(np.int32)
+            cv2.polylines(img, [pts], False, BOARD_INTENSITY["trace"], e["width"], cv2.LINE_AA, 4)
+        elif kind == "pad":
+            pts = rectangle_points(e["center"], *e["size"], e["angle"])
+            img = _blend_local(img, pts, BOARD_INTENSITY["pad"])
+        elif kind == "via":
+            c = np.array([e["center"]], np.float64)
+            img = _blend_local(img, c, BOARD_INTENSITY["via"], disc=e["radius"])
+            img = _blend_local(img, c, 40, disc=e["radius"] * 0.45)
+        elif kind == "label":
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            cv2.putText(
+                img, e["text"], e["origin"], font, 0.5, BOARD_INTENSITY["label"], 1, cv2.LINE_AA
+            )
+        elif kind != "component":
+            raise ValueError(f"unknown board element type {kind!r}")
+    for e in layout:
+        if e["type"] == "component":
+            img = draw_component(img, e["center"], e["angle"], e.get("scale", 1.0))
+    return img
