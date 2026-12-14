@@ -65,4 +65,8 @@ None.
 | T-0602 | 06 | `calibration.py`: `board_points`, `find_corners` (SB, unique order), `calibrate`, `undistort`, `undistort_points`, `perspective_warp`, `pixels_per_unit`, JSON save/load | Done |
 | T-0603 | 06 | `examples/calibration_demo.py` error analysis + mm measurement, `docs/algorithms/calibration.md` | RMS 0.031 px; mm errors ≤ 0.16 |
 | T-0604 | 06 | Tests + docs | 168 passed, ruff clean |
+| T-0701 | 07 | `synthetic.py`: `polygon_coverage`, `disc_coverage` (anti-aliasing), `draw_component`, `component_extent` | Done |
+| T-0702 | 07 | `matching.py`: `match_template`, `find_matches` (peaks, NMS, sub-pixel), `Match`, `box_iou`, `annotate_matches` | Done |
+| T-0703 | 07 | `examples/template_matching_demo.py` sensitivity experiments + `docs/algorithms/template_matching.md` | P = R = 1.000 at 0.95 on 30 boards |
+| T-0704 | 07 | Tests + docs | 186 passed, ruff clean |
 | T-011 | 00 | First commit + push | Pushed; CI not run (billing lock), workflow disabled |

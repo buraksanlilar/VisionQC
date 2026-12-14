@@ -17,3 +17,5 @@
 | KI-013 | Medium | Untested | Calibration and millimetre measurement evaluated on synthetic views only (exact OpenCV distortion model, planar board, no defocus/vignetting). No real camera calibrated. | T-0603 |
 | KI-014 | Low | Limitation | Distortion coefficients are weakly constrained when the board does not reach the image corners: k2 0.087–0.113 vs 0.080 in the demo; with few central views a free k3 went to −0.71 (default now fixes k3). | T-0602 |
 | KI-015 | Low | Limitation | Millimetre results are valid only on the rectified board plane (object height → parallax); `pixels_per_unit` assumes a head-on, undistorted view. Corner order is unique only for patterns with odd `columns + rows`. | T-0602 |
+| KI-016 | Medium | Limitation | Template matching has no rotation/scale search: score falls below 0.95 beyond about ±4° or ±5 % scale. A component turned 180° still scores 0.951 and pin-less dark blocks 0.923, so the threshold margin is < 0.05. | T-0703 |
+| KI-017 | Low | Limitation | Parabola sub-pixel refinement of template matches has a ~0.1 px bias (synthetic, noise-free). | T-0702 |

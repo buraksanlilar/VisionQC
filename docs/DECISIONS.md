@@ -145,3 +145,21 @@ Accepted decisions are not reversed silently: a change requires a new ADR that s
   rendering, needs inversion anyway); public sample images (no truth, licence checks); `cv2.FileStorage`
   YAML (harder to validate).
 - **Consequences:** errors are exact against truth but optimistic for real lenses (KI-013).
+
+## ADR-011 — Template matching with normalized correlation and anti-aliased synthetic parts
+
+- **Date:** 2026-12-14 · **Status:** Accepted
+- **Context:** Phase 07 needs a known-component detector and measured sensitivity.
+- **Decision:**
+  - `cv2.matchTemplate` with `TM_CCOEFF_NORMED` by default (gain/offset invariant, measured);
+    all methods return higher-is-better scores.
+  - Candidates are 3x3 local maxima above the threshold, then `cv2.dnn.NMSBoxes` (already
+    installed with OpenCV; no own NMS code); parabola sub-pixel refinement.
+  - No rotation/scale search: the experiments define the usable range instead (±4°, ±5 %).
+  - `synthetic` gained coverage functions (`polygon_coverage`, `disc_coverage`) so parts are
+    anti-aliased; binary rasterization had quantized the location of edges lying on pixel
+    centres to whole pixels (observed up to 0.3 px error).
+- **Alternatives:** own NMS (more code, same result); rotation-sampled template banks (cost
+  grows with angle steps; deferred until a phase needs it); feature matching (Phase 08).
+- **Consequences:** simple, fast detector for fixed-pose parts; orientation errors of
+  symmetric-looking parts are not caught (KI-016).

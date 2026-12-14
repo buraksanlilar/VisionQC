@@ -14,7 +14,7 @@ Every phase's prerequisite includes approval of the previous phase.
 | 04 | Object Detection and Contour Analysis | COMPLETED |
 | 05 | Geometric Analysis and Measurement | COMPLETED |
 | 06 | Camera Geometry and Calibration | COMPLETED |
-| 07 | Template Matching | NOT_STARTED |
+| 07 | Template Matching | COMPLETED |
 | 08 | Feature Matching and Image Registration | NOT_STARTED |
 | 09 | Golden Sample Inspection | NOT_STARTED |
 | 10 | PCB Defect Detection | NOT_STARTED |
@@ -134,12 +134,16 @@ pixel-to-mm with known reference, error analysis.
 - [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
 **Deliverable:** calibration and perspective correction demo (`examples/calibration_demo.py`).
 
-## Phase 07 — Template Matching · `NOT_STARTED`
+## Phase 07 — Template Matching · `COMPLETED`
 
 **Objectives:** reference-based pattern detection.
 **Tasks:** matching, scoring, multi-detection, thresholds, NMS, scale/rotation sensitivity experiments.
-**Acceptance criteria:** sensitivity experiments documented with measured results.
-**Deliverable:** known-component detector.
+**Acceptance criteria**
+
+- [x] Sensitivity experiments documented with measured results (threshold, rotation, scale,
+  lighting, noise; [algorithms/template_matching.md](algorithms/template_matching.md))
+- [x] Maintainer approval (approved in advance 2026-12-14 for the Phase 06–09 run)
+**Deliverable:** known-component detector (`visionqc.matching`, `examples/template_matching_demo.py`).
 
 ## Phase 08 — Feature Matching and Image Registration · `NOT_STARTED`
 

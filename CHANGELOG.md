@@ -8,6 +8,10 @@ All notable changes are documented here. Format based on
 
 ### Added
 
+- `visionqc.matching`: template matching score maps (higher is better for all methods),
+  multi-detection with non-maximum suppression and sub-pixel peaks, match annotation;
+  `visionqc.synthetic` anti-aliased coverage rendering and a synthetic IC-like component;
+  threshold/rotation/scale/lighting/noise sensitivity demo, tests (Phase 07).
 - `visionqc.calibration`: chessboard corner detection with unique corner order, camera
   calibration (k3 fixed by default), undistortion of images and points, homography-based
   perspective correction, pixel scale from a board, JSON calibration files;
